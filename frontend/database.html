@@ -1,0 +1,229 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据库连接测试 - 陈曦</title>
+  <link rel="stylesheet" href="./css/chen_style.css" />
+  <style>
+    .chen_form {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+    .chen_form_group {
+      display: grid;
+      gap: 6px;
+    }
+    .chen_form_group label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .chen_form_group input {
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s ease;
+      background: #f8fafc;
+    }
+    .chen_form_group input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+      background: #fff;
+    }
+    .chen_form_actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .chen_btn_ghost {
+      padding: 10px 22px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .chen_btn_ghost:hover {
+      border-color: #3b82f6;
+      color: #3b82f6;
+    }
+    .chen_result {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      display: none;
+      font-size: 14px;
+      word-break: break-all;
+    }
+    .chen_result.ok {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+    .chen_result.fail {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .chen_result pre {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #334155;
+      background: rgba(255,255,255,0.6);
+      padding: 8px 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="chen_bg_canvas"></canvas>
+
+  <div class="chen_wrapper">
+    <header class="chen_header">
+      <div class="chen_avatar">陈</div>
+      <h1 class="chen_title">数据库连接测试</h1>
+      <p class="chen_meta">
+        <span class="chen_tag">姓名：陈曦</span>
+        <span class="chen_tag">学号：24001010121</span>
+        <span class="chen_tag chen_tag_primary">MySQL</span>
+      </p>
+      <p class="chen_project_name">请填写 MySQL 账号信息以测试连接</p>
+    </header>
+
+    <main class="chen_main">
+      <section class="chen_card">
+        <h2 class="chen_card_title">
+          <span class="chen_title_icon">🗄️</span>连接参数
+        </h2>
+
+        <form id="chen_db_form" class="chen_form" autocomplete="off">
+          <div class="chen_form_group">
+            <label for="chen_host">主机地址 (host)</label>
+            <input id="chen_host" name="host" type="text" value="127.0.0.1" />
+          </div>
+
+          <div class="chen_form_group">
+            <label for="chen_user">用户名 (user)</label>
+            <input id="chen_user" name="user" type="text" value="root" />
+          </div>
+
+          <div class="chen_form_group">
+            <label for="chen_password">密码 (password)</label>
+            <input id="chen_password" name="password" type="password" value="root" />
+          </div>
+
+          <div class="chen_form_group">
+            <label for="chen_database">数据库名 (database)</label>
+            <input id="chen_database" name="database" type="text" value="chenxi_db" />
+          </div>
+
+          <div class="chen_form_actions">
+            <button type="button" id="chen_conn_btn" class="chen_btn">🔗 测试连接</button>
+            <button type="button" id="chen_reset_btn" class="chen_btn_ghost">重置为默认值</button>
+          </div>
+
+          <div id="chen_result" class="chen_result"></div>
+        </form>
+      </section>
+
+      <section class="chen_card">
+        <h2 class="chen_card_title">
+          <span class="chen_title_icon">←</span>返回首页
+        </h2>
+        <a href="./index.html" class="chen_btn_ghost" style="display:inline-block;text-decoration:none;">返回首页导航</a>
+      </section>
+    </main>
+
+    <footer class="chen_footer">
+      <small>&copy; 2026 陈曦 · 学号 24001010121 · Node.js + Express + MySQL</small>
+    </footer>
+  </div>
+
+  <script src="./js/chen_main.js"></script>
+  <script>
+    // 姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+    (function () {
+      const chen_apiBase = 'http://localhost:9121';
+      const chen_form = document.getElementById('chen_db_form');
+      const chen_connBtn = document.getElementById('chen_conn_btn');
+      const chen_resetBtn = document.getElementById('chen_reset_btn');
+      const chen_result = document.getElementById('chen_result');
+
+      function chen_showResult(ok, msg, data) {
+        chen_result.className = 'chen_result ' + (ok ? 'ok' : 'fail');
+        let html = (ok ? '✅ ' : '❌ ') + msg;
+        if (data !== undefined && data !== null) {
+          html += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        }
+        chen_result.innerHTML = html;
+      }
+
+      async function chen_testConn() {
+        chen_connBtn.disabled = true;
+        chen_connBtn.textContent = '连接中...';
+        chen_result.className = 'chen_result';
+        chen_result.style.display = 'none';
+
+        const chen_payload = {
+          host: chen_form.host.value.trim() || '127.0.0.1',
+          user: chen_form.user.value.trim() || 'root',
+          password: chen_form.password.value,
+          database: chen_form.database.value.trim() || 'chenxi_db',
+        };
+
+        try {
+          const chen_res = await fetch(`${chen_apiBase}/api/db-test`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(chen_payload),
+          });
+          const chen_json = await chen_res.json();
+          console.log('[chen_db_test] response', chen_json);
+          if (chen_json.code === 0) {
+            chen_showResult(true, chen_json.msg, chen_json.data);
+          } else {
+            chen_showResult(false, chen_json.msg, chen_json.data);
+          }
+        } catch (chen_err) {
+          console.error('[chen_db_test] error', chen_err);
+          chen_showResult(false, '请求后端失败：' + chen_err.message + '（请确认后端已启动）', null);
+        } finally {
+          chen_connBtn.disabled = false;
+          chen_connBtn.textContent = '🔗 测试连接';
+        }
+      }
+
+      function chen_resetForm() {
+        chen_form.host.value = '127.0.0.1';
+        chen_form.user.value = 'root';
+        chen_form.password.value = 'root';
+        chen_form.database.value = 'chenxi_db';
+        chen_result.className = 'chen_result';
+        chen_result.style.display = 'none';
+      }
+
+      chen_connBtn.addEventListener('click', chen_testConn);
+      chen_resetBtn.addEventListener('click', chen_resetForm);
+      chen_form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        chen_testConn();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+针对“海洋图册”移动端项目，结合指导书对 LLM 调用（评分项14）与扩展技术（评分项18）的要求，我建议设计**“海洋生物 AI 识图伴游”功能**与**“基于用户偏好的图册内容智能排序”算法**。这两个设计均能体现技术深度，且与海洋图册主题高度契合。
+
+## 一、LLM 应用功能：海洋生物 AI 识图与科普问答
+
+### 功能定位
+
+在移动端图册的详情页或独立“识图”入口中，用户上传或拍摄海洋生物照片，前端将图片与问题一并发送至后端，后端调用多模态大模型完成物种识别与科普问答。该功能同时覆盖“LLM 调用”评分项与“扩展技术”评分项。
+
+### 实现方案
+
+**调用链路设计**（符合“密钥不暴露在前端”的要求）：
+
+```
+移动端前端 → 你的后端接口 (/api/ai/identify) → 大模型 API（如 DeepSeek 多模态或阿里云百炼）
+```
+
+前端使用 `fetch` 将图片转为 Base64 或 `FormData` 提交至后端，后端持有 API Key，转发请求并统一返回格式。若选择路径 A（Express/KOA），在 `backend/` 下新建 `aiController.js` 即可；若选择路径 B（Supabase），使用 Edge Function 封装调用。即使选择路径 C，也可用本地 Node 服务代理请求，避免 Key 写入前端代码。
+
+**Prompt 设计示例**（需记录进 `学号-姓名-prompt.md`）：
+
+> 你是一位海洋生物科普助手。用户上传了一张海洋生物照片。请完成：
+> 1. 判断照片中是否包含海洋生物，若包含则给出最可能的物种中文名与拉丁学名（若不确定则标注“可能为：xxx”）；
+> 2. 用 100 字以内介绍该物种的栖息深度、分布海域、一个有趣事实；
+> 3. 若照片模糊或非海洋生物，友好提示用户重新拍摄。
+> 返回 JSON 格式：`{ "identified": true/false, "name": "", "latin": "", "intro": "", "fact": "" }`
+
+**前端展示**：识图结果以卡片形式滑入详情页，包含识别名称、科普文本与“加入我的图册”按钮（调用收藏接口，复用本地存储效果）。若识别失败，展示兜底提示与手动搜索入口。
+
+### 与评分标准的对应
+
+| 评分项 | 达标点 |
+|---|---|
+| 14-LLM 调用 | 实际调用多模态模型，有完整功能入口，报告说明目的/方式/效果 |
+| 18-扩展技术 | 图片上传 + 异步接口 + JSON 解析渲染，流程完整 |
+| 8-JS 效果 | 文件上传预览（`FileReader`）可计入 JS 效果数 |
+| 3-命名规范 | 函数如 `zhao_aiIdentify()`，变量 `zhao_uploadedImage` |
+
+### 可行性说明
+
+海洋科普智能体已有落地先例（如“阿洋”助手基于 DeepSeek 实现洋流问答），但你的图册场景更轻量：只需单轮识图问答，无需 RAG 知识库或知识图谱，在 2 周内可完成。可申请阿里云百炼或火山引擎的免费额度用于演示。
+
+---
+
+## 二、算法设计：基于加权评分的图册内容智能排序
+
+### 为什么需要算法
+
+图册类应用的核心体验是“看到用户最可能感兴趣的海洋生物”。单纯按 ID 或发布时间排序缺乏个性化。设计一个**轻量级加权评分排序算法**，结合用户行为数据对列表页内容重排，既能体现技术深度（扩展技术加分），又不依赖复杂推荐系统。
+
+### 算法定义
+
+对每个图册条目 \(i\)，计算排序分数 \(S_i\)：
+
+\[
+S_i = w_1 \cdot \text{recency}_i + w_2 \cdot \text{hotness}_i + w_3 \cdot \text{affinity}_i
+\]
+
+**各项含义与计算方式**：
+
+| 因子 | 含义 | 计算方式 | 权重建议 |
+|---|---|---|---|
+| `recency` | 时间新鲜度 | \(e^{-\lambda \cdot \text{days\_since\_added}}\)，\(\lambda=0.05\) | 0.3 |
+| `hotness` | 热度 | \(\frac{\text{view\_count} + 2\cdot\text{fav\_count}}{\max(\text{view\_count})}\) 归一化 | 0.4 |
+| `affinity` | 用户偏好匹配度 | 用户历史收藏/浏览条目所属分类的占比 | 0.3 |
+
+**affinity 的计算**：从 `localStorage` 读取用户行为日志（浏览记录、收藏记录），统计各分类（如“鱼类”“珊瑚”“甲壳类”）的交互次数，归一化为偏好向量。当前条目所属分类的偏好值即为 `affinity`。
+
+**冷启动处理**：新用户无行为数据时，`affinity` 置为 0.5 中性值，排序退化为按时间+热度。
+
+### 实现位置
+
+在列表页的 `js/` 脚本中实现 `zhao_rankItems(items)` 函数，在 `fetch` 获取列表数据后调用，对返回数组排序后再渲染 DOM。用户行为日志写入 `localStorage`（同时满足“本地存储”JS 效果要求）。
+
+**关键代码结构**：
+
+```javascript
+// 赵同学 2026-xx-xx
+function zhao_rankItems(items) {
+  const prefs = zhao_getUserAffinity(); // 从 localStorage 读取分类偏好
+  return items
+    .map(item => {
+      const recency = Math.exp(-0.05 * zhao_daysSince(item.addedAt));
+      const hotness = (item.views + 2 * item.favorites) / zhao_maxHotness;
+      const affinity = prefs[item.category] || 0.5;
+      return { ...item, score: 0.3 * recency + 0.4 * hotness + 0.3 * affinity };
+    })
+    .sort((a, b) => b.score - a.score);
+}
+```
+
+### 与评分标准的对应
+
+| 评分项 | 达标点 |
+|---|---|
+| 18-扩展技术 | 算法有明确数学定义、可解释、与业务结合 |
+| 19-创新性 | 个性化排序提升图册使用体验，非纯模仿 |
+| 10-数据与接口 | 排序基于接口返回的真实字段（views/favorites/category） |
+| 5-项目风格 | 排序结果在 UI 上通过“为你推荐”标签体现，增强设计感 |
+
+---
+
+## 三、与项目整体要求的衔接
+
+**页面规划（移动端 8 页）**：
+
+| 页面 | 与上述设计的关联 |
+|---|---|
+| `index.html` | 首页展示“推荐”列表，使用排序算法重排 |
+| `list.html` | 分类列表页，同样应用智能排序 |
+| `detail.html` | 详情页嵌入“AI 识图”入口按钮 |
+| `identify.html` | 独立识图页（可作为自选页，也可内嵌于详情页） |
+| `login.html` / `register.html` | 用户行为日志需登录后关联，设计“登录后同步偏好”的提示 |
+| `profile.html` | 展示“我的收藏”“浏览历史”，为 affinity 提供数据来源 |
+| `search.html` | 搜索页，可加入“AI 识图找物种”的快捷入口 |
+
+**数据实体设计（至少 3 个）**：
+
+- **marine_species**：id、name、latin、category、habitat、depth_range、image_url、views、favorites、added_at
+- **user**：id、username、password_hash、created_at
+- **user_behavior**：id、user_id、species_id、action（view/fav）、timestamp
+
+**接口清单补充**（在 5 个基础接口之外）：
+
+| 接口 | 方法 | 说明 |
+|---|---|---|
+| `/api/species/ranked` | GET | 返回排序后的列表（支持 `?category=` 筛选） |
+| `/api/ai/identify` | POST | 接收图片 Base64，转发 LLM，返回识别 JSON |
+
+**动画设计配合**：排序后的卡片进入时使用 `animation` 实现交错淡入（`animation-delay` 按索引递增），计入 3 处动画之一。
+
+**提示词记录**：LLM 调用涉及至少 3-5 条提示词（系统 Prompt、用户上传时的引导 Prompt、失败重试 Prompt、结果格式化 Prompt），连同开发过程中向 AI 编辑器提问的记录，可轻松满足“不少于 10 条”的要求。
+
+---
+
+## 四、实施优先级建议
+
+若时间紧张，**优先完成 LLM 识图功能**（评分项 14 有 2 分硬性扣分风险，且扩展技术可同步加分）。算法排序可在第 2 周实现，作为列表页的增强逻辑，不阻塞基础 CRUD 与接口开发。两者均不需要额外后端服务（LLM 走代理接口，算法纯前端），与路径 A/B/C 的选择兼容。

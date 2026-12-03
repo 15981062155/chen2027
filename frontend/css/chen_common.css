@@ -1,0 +1,318 @@
+/* 姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #1a2340;
+  background: linear-gradient(160deg, #0a2540 0%, #0f4c75 45%, #3282b8 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, textarea, select { font-family: inherit; }
+
+.chen-app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 80px;
+  position: relative;
+}
+
+.chen-header {
+  padding: 28px 20px 16px;
+  color: #fff;
+  text-align: center;
+}
+.chen-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.chen-header p {
+  font-size: 13px;
+  opacity: .85;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.chen-card {
+  margin: 12px 16px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(10, 37, 64, 0.18);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.chen-btn {
+  display: inline-block;
+  width: 100%;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #0f4c75, #3282b8);
+  color: #fff;
+  border-radius: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  transition: transform .15s, box-shadow .15s;
+  box-shadow: 0 4px 12px rgba(15,76,117,.35);
+}
+.chen-btn:active { transform: scale(.97); }
+.chen-btn-secondary {
+  background: rgba(255,255,255,.9);
+  color: #0f4c75;
+  border: 1.5px solid #3282b8;
+  box-shadow: none;
+}
+.chen-btn-danger {
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+  box-shadow: 0 4px 12px rgba(192,57,43,.35);
+}
+
+.chen-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid rgba(15,76,117,.2);
+  border-radius: 12px;
+  background: rgba(255,255,255,.9);
+  font-size: 15px;
+  transition: border-color .15s, box-shadow .15s;
+  outline: none;
+}
+.chen-input:focus {
+  border-color: #3282b8;
+  box-shadow: 0 0 0 3px rgba(50,130,184,.2);
+}
+.chen-label {
+  font-size: 13px;
+  color: #0f4c75;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+.chen-field { margin-bottom: 14px; }
+
+.chen-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(15,76,117,.12);
+  display: flex;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+.chen-nav-item {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: #666;
+  padding: 4px 0;
+}
+.chen-nav-item .chen-nav-icon {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+.chen-nav-item.active { color: #0f4c75; font-weight: 600; }
+
+.chen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 0 16px;
+}
+.chen-grid-item {
+  background: rgba(255,255,255,0.9);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(10,37,64,.14);
+  transition: transform .2s;
+}
+.chen-grid-item:active { transform: scale(.97); }
+.chen-grid-item .chen-img-wrap {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #0f4c75, #3282b8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: rgba(255,255,255,.9);
+  overflow: hidden;
+}
+.chen-grid-item .chen-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.chen-grid-item .chen-info { padding: 10px 12px 12px; }
+.chen-grid-item .chen-name { font-size: 14px; font-weight: 700; color: #1a2340; }
+.chen-grid-item .chen-meta {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: #888; margin-top: 4px;
+}
+
+.chen-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  background: rgba(50,130,184,.15);
+  color: #0f4c75;
+  font-weight: 600;
+}
+
+.chen-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+}
+.chen-tabs::-webkit-scrollbar { display: none; }
+.chen-tab {
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.9);
+  font-size: 13px;
+  color: #555;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.chen-tab.active {
+  background: linear-gradient(135deg, #0f4c75, #3282b8);
+  color: #fff;
+  font-weight: 600;
+}
+
+.chen-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: rgba(255,255,255,.9);
+}
+.chen-empty .chen-emoji { font-size: 48px; margin-bottom: 12px; }
+.chen-empty p { font-size: 14px; opacity: .85; }
+
+.chen-loading {
+  text-align: center;
+  padding: 20px;
+  color: rgba(255,255,255,.9);
+  font-size: 13px;
+}
+
+.chen-back {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  border-radius: 20px;
+  font-size: 13px;
+  margin: 12px 16px 0;
+  backdrop-filter: blur(10px);
+}
+
+.chen-avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f4c75, #3282b8);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 26px; font-weight: 700;
+  box-shadow: 0 4px 12px rgba(15,76,117,.35);
+}
+
+.chen-toast {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.8);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 24px;
+  font-size: 14px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: chenToast .3s ease;
+}
+@keyframes chenToast {
+  from { opacity: 0; transform: translate(-50%, -20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.chen-link-row {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  background: rgba(255,255,255,.9);
+  border-radius: 14px;
+  margin: 8px 16px;
+  box-shadow: 0 2px 10px rgba(10,37,64,.1);
+}
+.chen-link-row .chen-link-icon {
+  font-size: 22px;
+  width: 36px;
+  text-align: center;
+}
+.chen-link-row .chen-link-text { flex: 1; font-size: 15px; font-weight: 500; }
+.chen-link-row .chen-link-arrow { color: #aaa; font-size: 18px; }
+
+.chen-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 0 16px;
+}
+.chen-stat-box {
+  background: rgba(255,255,255,.9);
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.chen-stat-box .chen-num {
+  font-size: 22px; font-weight: 800; color: #0f4c75;
+}
+.chen-stat-box .chen-label {
+  font-size: 12px; color: #888; margin-top: 4px;
+}
+
+.chen-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(15,76,117,.2), transparent);
+  margin: 16px;
+}
+
+.chen-form-box { padding: 20px 16px; }
+
+.chen-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.chen-admin-table th, .chen-admin-table td {
+  padding: 8px 6px;
+  text-align: left;
+  border-bottom: 1px solid rgba(15,76,117,.1);
+}
+.chen-admin-table th { color: #0f4c75; font-weight: 700; background: rgba(50,130,184,.08); }
+.chen-admin-table .chen-ops { display: flex; gap: 6px; }
+.chen-admin-table .chen-ops button {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.chen-btn-edit { background: rgba(50,130,184,.15); color: #0f4c75; }
+.chen-btn-del { background: rgba(192,57,43,.12); color: #c0392b; }
+
+@media (min-width: 768px) {
+  .chen-grid { grid-template-columns: repeat(3, 1fr); }
+}

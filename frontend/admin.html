@@ -1,0 +1,274 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理后台 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_common.css" />
+  <style>
+    body { background: linear-gradient(160deg, #0a2540 0%, #0f4c75 45%, #3282b8 100%); min-height: 100vh; }
+    .chen-admin-wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .chen-admin-header { color: #fff; text-align: center; margin-bottom: 20px; }
+    .chen-admin-header h1 { font-size: 26px; letter-spacing: 2px; }
+    .chen-admin-header p { font-size: 13px; opacity: .8; margin-top: 4px; }
+    .chen-admin-login { max-width: 400px; margin: 80px auto 0; }
+    .chen-panel { background: rgba(255,255,255,.92); border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(10,37,64,.18); margin-bottom: 16px; }
+    .chen-panel h2 { font-size: 16px; color: #0f4c75; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(15,76,117,.1); }
+    .chen-admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .chen-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .chen-stat-card { background: linear-gradient(135deg, #0f4c75, #3282b8); color: #fff; padding: 20px; border-radius: 14px; text-align: center; box-shadow: 0 4px 14px rgba(15,76,117,.3); }
+    .chen-stat-card .chen-num { font-size: 32px; font-weight: 800; }
+    .chen-stat-card .chen-label { font-size: 13px; opacity: .9; margin-top: 4px; }
+    .chen-toplist li { padding: 10px 0; border-bottom: 1px dashed rgba(15,76,117,.15); display:flex; align-items:center; font-size:14px; }
+    .chen-toplist li:last-child { border: none; }
+    .chen-toplist .rank { width: 26px; height: 26px; border-radius: 50%; background: #3282b8; color: #fff; text-align: center; line-height: 26px; font-size: 12px; font-weight: 700; margin-right: 10px; }
+    .chen-toplist li:nth-child(1) .rank { background: linear-gradient(135deg,#f59e0b,#fbbf24); }
+    .chen-toplist li:nth-child(2) .rank { background: linear-gradient(135deg,#64748b,#94a3b8); }
+    .chen-toplist li:nth-child(3) .rank { background: linear-gradient(135deg,#b45309,#d97706); }
+    .chen-toplist .name { flex: 1; font-weight: 600; }
+    .chen-toplist .views { font-size: 12px; color: #888; }
+    .chen-admin-table th, .chen-admin-table td { white-space: nowrap; font-size: 12px; }
+    .chen-modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 999; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .chen-modal-mask.show { display: flex; }
+    .chen-modal { background: #fff; border-radius: 16px; padding: 24px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
+    .chen-modal h3 { color: #0f4c75; margin-bottom: 16px; }
+    .chen-admin-bar { display: flex; gap: 10px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
+    .chen-pagination { display: flex; justify-content: center; gap: 8px; padding: 12px; }
+    .chen-pagination button { padding: 6px 14px; border-radius: 6px; background: rgba(15,76,117,.1); color: #0f4c75; font-weight: 600; }
+    .chen-pagination button.active { background: #0f4c75; color: #fff; }
+    @media (max-width: 768px) { .chen-admin-table { font-size: 11px; } .chen-admin-table th, .chen-admin-table td { padding: 6px 4px; } }
+  </style>
+</head>
+<body>
+  <div id="chen_login_wrap" class="chen-admin-wrap chen-admin-login">
+    <div class="chen-admin-header">
+      <h1>⚙️ 管理后台</h1>
+      <p>海洋图册 · 管理员登录</p>
+    </div>
+    <div class="chen-card">
+      <div class="chen-field">
+        <label class="chen-label">管理员账号</label>
+        <input class="chen-input" id="chen_admin_user" value="admin" />
+      </div>
+      <div class="chen-field">
+        <label class="chen-label">密码</label>
+        <input class="chen-input" id="chen_admin_pwd" type="password" value="admin123" />
+      </div>
+      <button class="chen-btn" id="chen_admin_login">登 录</button>
+      <a href="profile.html" class="chen-btn chen-btn-secondary" style="margin-top:10px; display:block;">← 返回我的页面</a>
+    </div>
+  </div>
+
+  <div id="chen_dashboard" class="chen-admin-wrap" style="display:none;">
+    <div class="chen-admin-header" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h1>⚙️ 海洋图册 · 管理后台</h1>
+        <p id="chen_admin_info">欢迎，管理员</p>
+      </div>
+      <div>
+        <a href="profile.html" class="chen-btn chen-btn-secondary" style="width:auto; padding: 10px 16px; display:inline-block;">← 返回我的</a>
+        <button id="chen_admin_logout" class="chen-btn chen-btn-danger" style="width:auto; padding: 10px 16px; margin-left:8px;">退出</button>
+      </div>
+    </div>
+
+    <div class="chen-admin-grid">
+      <div class="chen-stat-card">
+        <div class="chen-num" id="chen_stat_user">-</div>
+        <div class="chen-label">注册用户数</div>
+      </div>
+      <div class="chen-stat-card">
+        <div class="chen-num" id="chen_stat_species">-</div>
+        <div class="chen-label">收录物种数</div>
+      </div>
+      <div class="chen-stat-card">
+        <div class="chen-num" id="chen_stat_behavior">-</div>
+        <div class="chen-label">行为日志数</div>
+      </div>
+    </div>
+
+    <div class="chen-panel" style="margin-top:16px;">
+      <h2>🔥 热门物种 TOP 5</h2>
+      <ol class="chen-toplist" id="chen_toplist"></ol>
+    </div>
+
+    <div class="chen-panel">
+      <h2>📖 物种管理</h2>
+      <div class="chen-admin-bar">
+        <button class="chen-btn" id="chen_add_species" style="width:auto; padding: 8px 18px;">➕ 新增物种</button>
+        <span id="chen_total_info" style="font-size:13px; color:#888;"></span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="chen-admin-table" id="chen_admin_table">
+          <thead>
+            <tr><th>ID</th><th>名称</th><th>学名</th><th>分类</th><th>浏览</th><th>收藏</th><th>排序</th><th>操作</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="chen-pagination" id="chen_pagination"></div>
+    </div>
+  </div>
+
+  <div class="chen-modal-mask" id="chen_modal">
+    <div class="chen-modal">
+      <h3 id="chen_modal_title">新增物种</h3>
+      <div class="chen-form-row">
+        <div class="chen-field"><label class="chen-label">中文名称 *</label><input class="chen-input" data-field="chen_name"></div>
+        <div class="chen-field"><label class="chen-label">拉丁学名</label><input class="chen-input" data-field="chen_latin"></div>
+        <div class="chen-field"><label class="chen-label">分类 *</label>
+          <select class="chen-input" data-field="chen_category">
+            <option>鱼类</option><option>哺乳动物</option><option>爬行动物</option>
+            <option>海鸟</option><option>甲壳类</option><option>软体</option>
+            <option>珊瑚</option><option>植物</option><option>其他</option>
+          </select>
+        </div>
+        <div class="chen-field"><label class="chen-label">栖息地</label><input class="chen-input" data-field="chen_habitat"></div>
+        <div class="chen-field"><label class="chen-label">最小深度(m)</label><input class="chen-input" type="number" data-field="chen_depth_min"></div>
+        <div class="chen-field"><label class="chen-label">最大深度(m)</label><input class="chen-input" type="number" data-field="chen_depth_max"></div>
+        <div class="chen-field"><label class="chen-label">本地图片</label><input class="chen-input" data-field="chen_image_local" placeholder="如 whale.jpg"></div>
+        <div class="chen-field"><label class="chen-label">网络图片URL</label><input class="chen-input" data-field="chen_image_url"></div>
+        <div class="chen-field"><label class="chen-label">排序权重</label><input class="chen-input" type="number" data-field="chen_sort" value="0"></div>
+      </div>
+      <div class="chen-field"><label class="chen-label">科普介绍</label><textarea class="chen-input" data-field="chen_intro" style="min-height:80px; resize:vertical;"></textarea></div>
+      <div class="chen-field"><label class="chen-label">冷知识</label><textarea class="chen-input" data-field="chen_fact" style="min-height:50px; resize:vertical;"></textarea></div>
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <button class="chen-btn" id="chen_modal_save" style="flex:1;">保 存</button>
+        <button class="chen-btn chen-btn-secondary" id="chen_modal_cancel" style="flex:1;">取 消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/chen_common.js"></script>
+  <script>
+    let chen_adminEditId = null;
+    let chen_page = 1;
+    const chen_size = 10;
+
+    const loginWrap = document.getElementById('chen_login_wrap');
+    const dashboard = document.getElementById('chen_dashboard');
+
+    function chen_showDashboard() {
+      loginWrap.style.display = 'none';
+      dashboard.style.display = '';
+      chen_loadStats();
+      chen_loadSpecies();
+    }
+
+    const admin = chen_admin.get();
+    if (admin) chen_showDashboard();
+
+    document.getElementById('chen_admin_login').addEventListener('click', async () => {
+      const username = document.getElementById('chen_admin_user').value.trim();
+      const password = document.getElementById('chen_admin_pwd').value.trim();
+      const res = await chen_fetch('/api/admin/login', { method: 'POST', body: { chen_username: username, chen_password: password } });
+      console.log('[admin_login]', res);
+      if (res.code === 0) { chen_admin.set(res.data); chen_showDashboard(); chen_toast('登录成功'); }
+      else chen_toast(res.msg);
+    });
+
+    document.getElementById('chen_admin_logout').addEventListener('click', () => { chen_admin.clear(); location.reload(); });
+
+    async function chen_loadStats() {
+      const res = await chen_fetch('/api/admin/stats');
+      if (res.code !== 0) return;
+      const d = res.data;
+      document.getElementById('chen_admin_info').textContent = `欢迎，${(chen_admin.get() || {}).chen_real_name || '管理员'}`;
+      document.getElementById('chen_stat_user').textContent = d.chen_user_count;
+      document.getElementById('chen_stat_species').textContent = d.chen_species_count;
+      document.getElementById('chen_stat_behavior').textContent = d.chen_behavior_count;
+      document.getElementById('chen_toplist').innerHTML = (d.chen_top_species || []).map((s, i) => `
+        <li><span class="rank">${i+1}</span><span class="name">${s.chen_name}</span><span class="views">👁 ${s.chen_views} · ❤ ${s.chen_favorites}</span></li>
+      `).join('');
+    }
+
+    async function chen_loadSpecies() {
+      const res = await chen_fetch(`/api/admin/species?page=${chen_page}&size=${chen_size}`);
+      if (res.code !== 0) return;
+      const tbody = document.querySelector('#chen_admin_table tbody');
+      const data = res.data;
+      document.getElementById('chen_total_info').textContent = `共 ${data.chen_total} 条，第 ${chen_page} 页`;
+      tbody.innerHTML = data.chen_list.map(s => `
+        <tr>
+          <td>${s.chen_id}</td>
+          <td><strong>${s.chen_name}</strong></td>
+          <td style="font-style:italic; color:#888;">${s.chen_latin || ''}</td>
+          <td>${s.chen_category}</td>
+          <td>${s.chen_views}</td>
+          <td>${s.chen_favorites}</td>
+          <td>${s.chen_sort}</td>
+          <td class="chen-ops">
+            <button class="chen-btn-edit" data-id="${s.chen_id}">编辑</button>
+            <button class="chen-btn-del" data-id="${s.chen_id}">删除</button>
+          </td>
+        </tr>
+      `).join('');
+
+      const totalPages = Math.max(1, Math.ceil(data.chen_total / chen_size));
+      const pagEl = document.getElementById('chen_pagination');
+      let pagHtml = '';
+      for (let i = 1; i <= totalPages; i++) {
+        pagHtml += `<button class="${i===chen_page?'active':''}" data-p="${i}">${i}</button>`;
+      }
+      pagEl.innerHTML = pagHtml;
+      pagEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { chen_page = parseInt(b.dataset.p); chen_loadSpecies(); }));
+
+      tbody.querySelectorAll('.chen-btn-edit').forEach(b => b.addEventListener('click', () => chen_openModal(parseInt(b.dataset.id))));
+      tbody.querySelectorAll('.chen-btn-del').forEach(b => b.addEventListener('click', async () => {
+        if (!confirm('确定删除该物种？关联的行为日志也会被清除。')) return;
+        const r = await chen_fetch('/api/admin/species/' + b.dataset.id, { method: 'DELETE' });
+        chen_toast(r.msg);
+        if (r.code === 0) chen_loadSpecies();
+      }));
+    }
+
+    function chen_fillForm(s) {
+      document.querySelectorAll('#chen_modal [data-field]').forEach(el => {
+        const f = el.dataset.field;
+        el.value = s ? (s[f] ?? '') : (f === 'chen_sort' ? '0' : '');
+      });
+    }
+
+    async function chen_openModal(id) {
+      chen_adminEditId = id;
+      chen_fillForm(null);
+      document.getElementById('chen_modal_title').textContent = '新增物种';
+      if (id) {
+        const res = await chen_fetch('/api/species/' + id);
+        if (res.code === 0) { chen_fillForm(res.data); document.getElementById('chen_modal_title').textContent = '编辑物种 #' + id; }
+      }
+      document.getElementById('chen_modal').classList.add('show');
+    }
+
+    function chen_readForm() {
+      const o = {};
+      document.querySelectorAll('#chen_modal [data-field]').forEach(el => {
+        let v = el.value;
+        if (['chen_depth_min', 'chen_depth_max', 'chen_sort'].includes(v !== '' ? el.dataset.field : '')) {
+          v = v === '' ? null : Number(v);
+        }
+        o[el.dataset.field] = v;
+      });
+      return o;
+    }
+
+    document.getElementById('chen_add_species').addEventListener('click', () => chen_openModal(null));
+    document.getElementById('chen_modal_cancel').addEventListener('click', () => document.getElementById('chen_modal').classList.remove('show'));
+    document.getElementById('chen_modal_save').addEventListener('click', async () => {
+      const body = chen_readForm();
+      if (!body.chen_name || !body.chen_category) return chen_toast('名称和分类必填');
+      const url = chen_adminEditId ? `/api/admin/species/${chen_adminEditId}` : '/api/admin/species';
+      const method = chen_adminEditId ? 'PUT' : 'POST';
+      const res = await chen_fetch(url, { method, body });
+      chen_toast(res.msg);
+      if (res.code === 0) {
+        document.getElementById('chen_modal').classList.remove('show');
+        chen_loadSpecies();
+        chen_loadStats();
+      }
+    });
+  </script>
+</body>
+</html>

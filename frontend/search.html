@@ -1,0 +1,75 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>搜索 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_style.css" />
+  <link rel="stylesheet" href="./css/chen_common.css" />
+</head>
+<body>
+  <canvas id="chen_bg_canvas"></canvas>
+
+  <div class="chen-app">
+    <div class="chen-header">
+      <h1>🔍 搜索</h1>
+      <p>探索蓝色世界的奇妙生灵</p>
+    </div>
+
+    <div class="chen-card">
+      <div style="display:flex; gap:8px;">
+        <input class="chen-input" id="chen_keyword" placeholder="输入名称、学名、关键词..." />
+        <button class="chen-btn" id="chen_search_btn" style="width:auto; padding: 12px 24px;">搜索</button>
+      </div>
+    </div>
+
+    <div id="chen_results" class="chen-grid"></div>
+    <div id="chen_hint" class="chen-empty">
+      <div class="chen-emoji">🔎</div>
+      <p>输入关键词开始搜索<br>试试：鲸、鱼、珊瑚、海豚</p>
+    </div>
+
+    <nav class="chen-bottom-nav">
+      <a class="chen-nav-item" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
+      <a class="chen-nav-item" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
+      <a class="chen-nav-item active" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
+      <a class="chen-nav-item" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
+      <a class="chen-nav-item" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
+    </nav>
+  </div>
+
+  <script src="./js/chen_main.js"></script>
+  <script src="./js/chen_common.js"></script>
+  <script>
+    let chen_timer = null;
+    const input = document.getElementById('chen_keyword');
+    const btn = document.getElementById('chen_search_btn');
+    const results = document.getElementById('chen_results');
+    const hint = document.getElementById('chen_hint');
+
+    async function chen_doSearch() {
+      const kw = input.value.trim();
+      if (!kw) { results.innerHTML = ''; hint.style.display = ''; hint.querySelector('p').innerHTML = '输入关键词开始搜索<br>试试：鲸、鱼、珊瑚、海豚'; return; }
+      hint.style.display = 'none';
+      results.innerHTML = '<div class="chen-loading">搜索中...</div>';
+      const res = await chen_fetch('/api/species/search?chen_keyword=' + encodeURIComponent(kw));
+      console.log('[search]', res);
+      if (res.code !== 0 || res.data.length === 0) {
+        results.innerHTML = '<div class="chen-empty" style="grid-column: 1/-1;"><div class="chen-emoji">🌊</div><p>未找到与 "<b>'+kw+'</b>" 相关的海洋生物</p></div>';
+        return;
+      }
+      results.innerHTML = res.data.map(chen_renderSpeciesCard).join('');
+    }
+
+    btn.addEventListener('click', chen_doSearch);
+    input.addEventListener('input', () => {
+      clearTimeout(chen_timer);
+      chen_timer = setTimeout(chen_doSearch, 400);
+    });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') chen_doSearch(); });
+  </script>
+</body>
+</html>

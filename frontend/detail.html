@@ -1,0 +1,105 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>物种详情 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_style.css" />
+  <link rel="stylesheet" href="./css/chen_common.css" />
+</head>
+<body>
+  <canvas id="chen_bg_canvas"></canvas>
+
+  <div class="chen-app">
+    <a class="chen-back" href="javascript:history.back()">← 返回</a>
+
+    <div id="chen_detail"></div>
+
+    <nav class="chen-bottom-nav">
+      <a class="chen-nav-item" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
+      <a class="chen-nav-item" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
+      <a class="chen-nav-item" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
+      <a class="chen-nav-item" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
+      <a class="chen-nav-item" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
+    </nav>
+  </div>
+
+  <script src="./js/chen_main.js"></script>
+  <script src="./js/chen_common.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get('id');
+    if (!id) location.href = 'list.html';
+
+    const detail = document.getElementById('chen_detail');
+    detail.innerHTML = '<div class="chen-loading">加载中...</div>';
+
+    (async () => {
+      const res = await chen_fetch('/api/species/' + id);
+      if (res.code !== 0) { detail.innerHTML = '<div class="chen-empty"><div class="chen-emoji">❓</div><p>未找到该物种</p></div>'; return; }
+      const s = res.data;
+      const img = chen_speciesImg(s);
+      const fav = await chen_fetch('/api/behavior/is-fav?chen_user_id=' + chen_user.id() + '&chen_species_id=' + s.chen_id);
+      const favOn = fav.data && fav.data.chen_fav;
+
+      detail.innerHTML = `
+        <div style="margin: 12px 16px; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #0f4c75, #3282b8); aspect-ratio: 16/10; display:flex; align-items:center; justify-content:center;">
+          ${img ? `<img src="${img}" style="width:100%; height:100%; object-fit:cover;">` : `<span style="font-size:80px;">${chen_emojiByName(s.chen_name)}</span>`}
+        </div>
+
+        <div class="chen-card">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+            <span class="chen-tag">${s.chen_category}</span>
+            <span style="font-size:12px; color:#888;">👁 ${s.chen_views} · ❤ ${s.chen_favorites}</span>
+          </div>
+          <h2 style="font-size:22px; color:#0f4c75; margin-bottom:4px;">${s.chen_name}</h2>
+          <p style="font-size:13px; color:#888; font-style:italic;">${s.chen_latin || ''}</p>
+        </div>
+
+        <div class="chen-card">
+          <h3 style="font-size:15px; color:#0f4c75; margin-bottom:10px;">📝 科普介绍</h3>
+          <p style="font-size:14px; color:#333; line-height:1.7;">${s.chen_intro || '暂无介绍'}</p>
+        </div>
+
+        ${s.chen_fact ? `<div class="chen-card">
+          <h3 style="font-size:15px; color:#0f4c75; margin-bottom:10px;">💡 冷知识</h3>
+          <p style="font-size:14px; color:#333; line-height:1.7;">${s.chen_fact}</p>
+        </div>` : ''}
+
+        <div class="chen-card">
+          <h3 style="font-size:15px; color:#0f4c75; margin-bottom:10px;">🌊 栖息信息</h3>
+          <div style="font-size:14px; color:#333; line-height:2;">
+            <div>🗺️ 栖息地：${s.chen_habitat || '未知'}</div>
+            <div>🌊 栖息深度：${s.chen_depth_min != null ? s.chen_depth_min + 'm' : '?'} ~ ${s.chen_depth_max != null ? s.chen_depth_max + 'm' : '?'}</div>
+          </div>
+        </div>
+
+        <div style="padding: 0 16px; margin-bottom: 90px;">
+          <button class="chen-btn ${favOn ? 'chen-btn-danger' : ''}" id="chen_fav_btn">
+            ${favOn ? '❤ 已收藏 · 取消收藏' : '🤍 收藏'}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('chen_fav_btn').addEventListener('click', async () => {
+        const u = chen_user.get();
+        if (!u) { chen_toast('请先登录'); setTimeout(()=>location.href='login.html', 600); return; }
+        const action = favOn ? 'unfav' : 'fav';
+        const r = await chen_fetch('/api/behavior/log', {
+          method: 'POST',
+          body: { chen_user_id: u.chen_id, chen_species_id: s.chen_id, chen_action: action },
+        });
+        if (r.code === 0) {
+          favOn = !favOn;
+          chen_toast(favOn ? '已收藏 ❤' : '已取消收藏');
+          location.reload();
+        } else {
+          chen_toast(r.msg);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

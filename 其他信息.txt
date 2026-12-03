@@ -1,0 +1,15 @@
+我的项目题目：海洋图册
+项目：移动端
+Github仓库地址: https://github.com/15981062155/chen2027
+硅基流动：api-key: sk-kstjjtwwgfbpdtkywkvwrbcxmkgfpbvdkrdhmofxdqqqabcu
+curl --request POST \
+  --url https://api.siliconflow.cn/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant."},
+      {"role": "user", "content": "Hello, please introduce yourself."}
+    ]
+  }'

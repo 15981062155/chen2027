@@ -1,0 +1,67 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>注册 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_common.css" />
+  <style>
+    body { background: linear-gradient(160deg, #0a2540 0%, #0f4c75 45%, #3282b8 100%); min-height:100vh; display:flex; align-items:center; }
+    .chen-app { max-width: 480px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="chen-app">
+    <div class="chen-header">
+      <h1>🌊 加入海洋图册</h1>
+      <p>开启你的蓝色探索之旅</p>
+    </div>
+
+    <div class="chen-card" style="margin-top:20px;">
+      <div class="chen-form-box">
+        <div class="chen-field">
+          <label class="chen-label">👤 用户名（登录用）</label>
+          <input class="chen-input" id="chen_username" placeholder="请输入用户名" />
+        </div>
+        <div class="chen-field">
+          <label class="chen-label">😀 昵称（显示用）</label>
+          <input class="chen-input" id="chen_nickname" placeholder="请输入昵称" />
+        </div>
+        <div class="chen-field">
+          <label class="chen-label">🔑 密码</label>
+          <input class="chen-input" id="chen_password" type="password" placeholder="至少 6 位" />
+        </div>
+        <button class="chen-btn" id="chen_register_btn" style="margin-top:8px;">注 册</button>
+        <a class="chen-btn chen-btn-secondary" href="login.html" style="margin-top:12px; display:block;">已有账号？去登录</a>
+        <a href="index.html" style="display:block; text-align:center; margin-top:16px; color:#0f4c75; font-size:13px;">← 返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/chen_common.js"></script>
+  <script>
+    document.getElementById('chen_register_btn').addEventListener('click', async () => {
+      const username = document.getElementById('chen_username').value.trim();
+      const nickname = document.getElementById('chen_nickname').value.trim() || username;
+      const password = document.getElementById('chen_password').value.trim();
+      if (!username || !password) return chen_toast('请填写完整');
+      if (password.length < 6) return chen_toast('密码至少 6 位');
+      const res = await chen_fetch('/api/user/register', {
+        method: 'POST',
+        body: { chen_username: username, chen_password: password, chen_nickname: nickname },
+      });
+      console.log('[register]', res);
+      if (res.code === 0) {
+        chen_user.set(res.data);
+        chen_toast('注册成功');
+        setTimeout(() => location.href = 'index.html', 600);
+      } else {
+        chen_toast(res.msg);
+      }
+    });
+  </script>
+</body>
+</html>

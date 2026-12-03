@@ -1,0 +1,104 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>图册 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_style.css" />
+  <link rel="stylesheet" href="./css/chen_common.css" />
+</head>
+<body>
+  <canvas id="chen_bg_canvas"></canvas>
+
+  <div class="chen-app">
+    <div class="chen-header">
+      <h1>📖 海洋图册</h1>
+      <p id="chen_cat_label">全部海洋生物</p>
+    </div>
+
+    <div class="chen-tabs" id="chen_tabs"></div>
+
+    <div style="display:flex; padding: 0 16px 10px; gap:8px;">
+      <button class="chen-tab" id="chen_sort_hot" style="flex:1; text-align:center;">🔥 热门</button>
+      <button class="chen-tab" id="chen_sort_new" style="flex:1; text-align:center;">🆕 最新</button>
+    </div>
+
+    <div id="chen_list" class="chen-grid"></div>
+    <div id="chen_loadmore" class="chen-loading">加载更多...</div>
+
+    <nav class="chen-bottom-nav">
+      <a class="chen-nav-item" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
+      <a class="chen-nav-item active" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
+      <a class="chen-nav-item" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
+      <a class="chen-nav-item" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
+      <a class="chen-nav-item" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
+    </nav>
+  </div>
+
+  <script src="./js/chen_main.js"></script>
+  <script src="./js/chen_common.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    let chen_cat = params.get('cat') || '';
+    let chen_sort = 'hot';
+    let chen_page = 1;
+
+    async function chen_loadTabs() {
+      const res = await chen_fetch('/api/species/categories');
+      if (res.code !== 0) return;
+      const tabs = [{ chen_category: '', cnt: 0 }, ...res.data];
+      const tabEl = document.getElementById('chen_tabs');
+      tabEl.innerHTML = tabs.map(t => {
+        const label = t.chen_category || '全部';
+        const active = t.chen_category === chen_cat ? 'active' : '';
+        return `<button class="chen-tab ${active}" data-cat="${t.chen_category}">${label}${t.cnt ? '('+t.cnt+')' : ''}</button>`;
+      }).join('');
+      tabEl.querySelectorAll('.chen-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          chen_cat = btn.dataset.cat;
+          chen_page = 1;
+          document.getElementById('chen_cat_label').textContent = chen_cat || '全部海洋生物';
+          chen_loadList(true);
+          chen_loadTabs();
+        });
+      });
+    }
+
+    async function chen_loadList(reset = false) {
+      if (reset) chen_page = 1;
+      const el = document.getElementById('chen_list');
+      if (reset) el.innerHTML = '';
+      let url = `/api/species?page=${chen_page}&size=8`;
+      if (chen_cat) url += `&chen_category=${encodeURIComponent(chen_cat)}`;
+      const res = await chen_fetch(url);
+      if (res.code !== 0) return;
+      let arr = res.data;
+      if (chen_sort === 'hot') arr = [...arr].sort((a, b) => (b.chen_views + b.chen_favorites * 2) - (a.chen_views + a.chen_favorites * 2));
+      el.innerHTML += arr.map(chen_renderSpeciesCard).join('');
+      chen_page++;
+    }
+
+    document.getElementById('chen_sort_hot').addEventListener('click', () => {
+      chen_sort = 'hot';
+      document.getElementById('chen_sort_hot').classList.add('active');
+      document.getElementById('chen_sort_new').classList.remove('active');
+      chen_loadList(true);
+    });
+    document.getElementById('chen_sort_new').addEventListener('click', () => {
+      chen_sort = 'new';
+      document.getElementById('chen_sort_new').classList.add('active');
+      document.getElementById('chen_sort_hot').classList.remove('active');
+      chen_loadList(true);
+    });
+
+    document.getElementById('chen_loadmore').addEventListener('click', () => chen_loadList(false));
+
+    chen_loadTabs();
+    chen_loadList(true);
+    document.getElementById('chen_sort_hot').classList.add('active');
+  </script>
+</body>
+</html>

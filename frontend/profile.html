@@ -1,0 +1,98 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>我的 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_style.css" />
+  <link rel="stylesheet" href="./css/chen_common.css" />
+</head>
+<body>
+  <canvas id="chen_bg_canvas"></canvas>
+
+  <div class="chen-app">
+    <div class="chen-header" style="padding-bottom: 8px;">
+      <h1>👤 我的</h1>
+    </div>
+
+    <div class="chen-card" id="chen_user_card"></div>
+
+    <div style="padding: 0 16px; margin-top: 16px; color:#fff; font-size:15px; font-weight:700; text-shadow:0 2px 8px rgba(0,0,0,.3);">❤️ 我的收藏</div>
+    <div id="chen_fav_list" class="chen-grid"></div>
+
+    <div class="chen-divider"></div>
+
+    <a class="chen-link-row" href="database.html">
+      <span class="chen-link-icon">🗄️</span>
+      <span class="chen-link-text">数据库连接测试</span>
+      <span class="chen-link-arrow">›</span>
+    </a>
+
+    <a class="chen-link-row" href="admin.html" style="background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(50,130,184,.08)); border: 1.5px dashed #3282b8;">
+      <span class="chen-link-icon">⚙️</span>
+      <span class="chen-link-text" style="color:#0f4c75; font-weight:700;">管理端入口</span>
+      <span class="chen-link-arrow">›</span>
+    </a>
+
+    <div style="padding: 16px;">
+      <button class="chen-btn chen-btn-danger" id="chen_logout_btn" style="display:none;">退出登录</button>
+    </div>
+
+    <nav class="chen-bottom-nav">
+      <a class="chen-nav-item" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
+      <a class="chen-nav-item" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
+      <a class="chen-nav-item" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
+      <a class="chen-nav-item" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
+      <a class="chen-nav-item active" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
+    </nav>
+  </div>
+
+  <script src="./js/chen_main.js"></script>
+  <script src="./js/chen_common.js"></script>
+  <script>
+    const card = document.getElementById('chen_user_card');
+    const favList = document.getElementById('chen_fav_list');
+    const logoutBtn = document.getElementById('chen_logout_btn');
+
+    const user = chen_user.get();
+    if (!user) {
+      card.innerHTML = `
+        <div style="text-align:center; padding: 10px 0;">
+          <div class="chen-avatar" style="margin:0 auto 12px;">🌊</div>
+          <h3 style="font-size:17px; color:#0f4c75;">未登录</h3>
+          <p style="font-size:13px; color:#888; margin:6px 0 14px;">登录后可收藏海洋生物、使用 AI 识图</p>
+          <a class="chen-btn" href="login.html" style="display:block; width:100%;">立即登录</a>
+          <a class="chen-btn chen-btn-secondary" href="register.html" style="display:block; width:100%; margin-top:10px;">注册新账号</a>
+        </div>`;
+    } else {
+      logoutBtn.style.display = 'block';
+      card.innerHTML = `
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="chen-avatar">${(user.chen_nickname || user.chen_username)[0]}</div>
+          <div style="flex:1;">
+            <h3 style="font-size:17px; color:#0f4c75;">${user.chen_nickname || user.chen_username}</h3>
+            <p style="font-size:12px; color:#888;">@${user.chen_username}</p>
+            <p style="font-size:12px; color:#888; margin-top:4px;">ID: ${user.chen_id}</p>
+          </div>
+        </div>`;
+
+      chen_fetch('/api/behavior/favorites/' + user.chen_id).then(res => {
+        if (res.code !== 0 || res.data.length === 0) {
+          favList.innerHTML = '<div class="chen-empty" style="grid-column:1/-1;"><div class="chen-emoji">📭</div><p>还没有收藏，快去图册页收藏喜欢的海洋生物吧！</p></div>';
+          return;
+        }
+        favList.innerHTML = res.data.map(chen_renderSpeciesCard).join('');
+      });
+    }
+
+    logoutBtn.addEventListener('click', () => {
+      chen_user.clear();
+      chen_toast('已退出登录');
+      setTimeout(() => location.reload(), 500);
+    });
+  </script>
+</body>
+</html>

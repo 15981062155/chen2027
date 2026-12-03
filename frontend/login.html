@@ -1,0 +1,58 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>登录 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_common.css" />
+  <style>
+    body { background: linear-gradient(160deg, #0a2540 0%, #0f4c75 45%, #3282b8 100%); min-height:100vh; display:flex; align-items:center; }
+    .chen-app { max-width: 480px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="chen-app">
+    <div class="chen-header">
+      <h1>🌊 海洋图册</h1>
+      <p>欢迎回来，探索蓝色世界</p>
+    </div>
+
+    <div class="chen-card" style="margin-top:20px;">
+      <div class="chen-form-box">
+        <div class="chen-field">
+          <label class="chen-label">👤 用户名</label>
+          <input class="chen-input" id="chen_username" placeholder="请输入用户名" value="alice" />
+        </div>
+        <div class="chen-field">
+          <label class="chen-label">🔑 密码</label>
+          <input class="chen-input" id="chen_password" type="password" placeholder="请输入密码" value="123456" />
+        </div>
+        <button class="chen-btn" id="chen_login_btn" style="margin-top:8px;">登 录</button>
+        <a class="chen-btn chen-btn-secondary" href="register.html" style="margin-top:12px; display:block;">没有账号？去注册</a>
+        <a href="index.html" style="display:block; text-align:center; margin-top:16px; color:#0f4c75; font-size:13px;">← 返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/chen_common.js"></script>
+  <script>
+    document.getElementById('chen_login_btn').addEventListener('click', async () => {
+      const username = document.getElementById('chen_username').value.trim();
+      const password = document.getElementById('chen_password').value.trim();
+      if (!username || !password) return chen_toast('请填写完整');
+      const res = await chen_fetch('/api/user/login', { method: 'POST', body: { chen_username: username, chen_password: password } });
+      console.log('[login]', res);
+      if (res.code === 0) {
+        chen_user.set(res.data);
+        chen_toast('登录成功');
+        setTimeout(() => location.href = 'index.html', 600);
+      } else {
+        chen_toast(res.msg);
+      }
+    });
+  </script>
+</body>
+</html>

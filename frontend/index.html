@@ -5,35 +5,71 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>陈曦的课程项目</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f4c75" />
+  <title>海洋图册 · 首页</title>
   <link rel="stylesheet" href="./css/chen_style.css" />
+  <link rel="stylesheet" href="./css/chen_common.css" />
 </head>
 <body>
-  <header class="chen_header">
-    <h1 class="chen_title">陈曦的课程项目</h1>
-    <p class="chen_subtitle">学号：24001010121</p>
-  </header>
+  <canvas id="chen_bg_canvas"></canvas>
 
-  <main class="chen_main">
-    <section class="chen_card">
-      <h2 class="chen_card_title">页面导航</h2>
-      <ul class="chen_nav_list">
-        <li><a href="./index.html">首页</a></li>
-      </ul>
-    </section>
+  <div class="chen-app">
+    <div class="chen-header">
+      <h1>🌊 海洋图册</h1>
+      <p>探索神秘的蓝色星球</p>
+    </div>
 
-    <section class="chen_card">
-      <h2 class="chen_card_title">后端健康检查</h2>
-      <p id="chen_api_status">检测中...</p>
-      <button id="chen_ping_btn" class="chen_btn">请求后端 /api/ping</button>
-    </section>
-  </main>
+    <div class="chen-card">
+      <div style="display:flex; gap:8px; padding: 6px 0;">
+        <a href="search.html" style="flex:1; display:flex; align-items:center; background:rgba(15,76,117,.08); padding:10px 14px; border-radius:12px; color:#666; font-size:14px;">
+          <span style="margin-right:6px;">🔍</span>搜索海洋生物...
+        </a>
+        <a href="identify.html" style="padding:10px 16px; background:linear-gradient(135deg,#0f4c75,#3282b8); color:#fff; border-radius:12px; font-size:14px; font-weight:600;">📷 识图</a>
+      </div>
+    </div>
 
-  <footer class="chen_footer">
-    <small>&copy; 2026 陈曦 · 课程作业</small>
-  </footer>
+    <div style="padding: 0 16px; margin-top: 8px;">
+      <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:10px;">
+        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=鱼类">🐟<div style="font-size:12px; margin-top:6px; font-weight:600;">鱼类</div></a>
+        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=哺乳动物">🐋<div style="font-size:12px; margin-top:6px; font-weight:600;">哺乳动物</div></a>
+        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=爬行动物">🐢<div style="font-size:12px; margin-top:6px; font-weight:600;">爬行动物</div></a>
+        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=海鸟">🐧<div style="font-size:12px; margin-top:6px; font-weight:600;">海鸟</div></a>
+        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=甲壳类">🦀<div style="font-size:12px; margin-top:6px; font-weight:600;">甲壳类</div></a>
+        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=软体">🐙<div style="font-size:12px; margin-top:6px; font-weight:600;">软体</div></a>
+        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=珊瑚">🪸<div style="font-size:12px; margin-top:6px; font-weight:600;">珊瑚</div></a>
+        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html">🌊<div style="font-size:12px; margin-top:6px; font-weight:600;">全部</div></a>
+      </div>
+    </div>
+
+    <div style="margin: 20px 0 8px; color:#fff; padding: 0 20px; font-size:16px; font-weight:700; text-shadow:0 2px 8px rgba(0,0,0,.3);">🔥 热门物种</div>
+    <div id="chen_hot" class="chen-grid"></div>
+
+    <div style="margin: 20px 0 8px; color:#fff; padding: 0 20px; font-size:16px; font-weight:700; text-shadow:0 2px 8px rgba(0,0,0,.3);">🆕 最新收录</div>
+    <div id="chen_latest" class="chen-grid"></div>
+
+    <nav class="chen-bottom-nav">
+      <a class="chen-nav-item active" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
+      <a class="chen-nav-item" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
+      <a class="chen-nav-item" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
+      <a class="chen-nav-item" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
+      <a class="chen-nav-item" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
+    </nav>
+  </div>
 
   <script src="./js/chen_main.js"></script>
+  <script src="./js/chen_common.js"></script>
+  <script>
+    (async () => {
+      const [hot, latest] = await Promise.all([
+        chen_fetch('/api/species?size=8'),
+        chen_fetch('/api/species?page=1&size=4'),
+      ]);
+      const hotEl = document.getElementById('chen_hot');
+      const latEl = document.getElementById('chen_latest');
+      hotEl.innerHTML = (hot.data || []).map(chen_renderSpeciesCard).join('') || '<div class="chen-empty"><div class="chen-emoji">📭</div><p>暂无数据</p></div>';
+      latEl.innerHTML = (latest.data || []).map(chen_renderSpeciesCard).join('') || '';
+    })();
+  </script>
 </body>
 </html>
