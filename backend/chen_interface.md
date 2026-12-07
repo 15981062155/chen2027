@@ -1,3 +1,5 @@
 接口路径 | HTTP 方法 | 请求参数（含示例）| 响应格式（含 JSON 示例）| 修改时间
 /api/ping | GET | 无 | { "code": 0, "msg": "后端运行正常", "data": { "time": "2026-12-03T07:41:00.000Z" } } | 2026-12-03
 /api/db-test | POST | JSON: { "host": "127.0.0.1", "user": "root", "password": "root", "database": "chenxi_db" } | 成功：{ "code": 0, "msg": "数据库连接成功", "data": { "host": "127.0.0.1", "user": "root", "database": "chenxi_db", "check": { "ok": 1 } } }  失败：{ "code": 1, "msg": "数据库连接失败：Access denied...", "data": null } | 2026-12-03
+/api/admin/users | GET | Query: page=1&size=20 | { "code": 0, "msg": "ok", "data": { "chen_list": [{ "chen_id": 10, "chen_username": "jack", "chen_nickname": "Jack", "chen_bio": "海底世界讲解员", "chen_created_at": "2026-12-03T08:41:09.000Z" }], "chen_total": 10 } } | 2026-12-07
+/api/admin/behaviors | GET | Query: page=1&size=20 | { "code": 0, "msg": "ok", "data": { "chen_list": [{ "chen_id": 69, "chen_user_id": 6, "chen_username": "frank", "chen_nickname": "Frank船长", "chen_species_id": 136, "chen_name": "水蚤", "chen_action": "view", "chen_created_at": "2026-12-07T11:37:35.000Z" }], "chen_total": 54 } } | 2026-12-07

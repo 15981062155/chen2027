@@ -110,7 +110,45 @@ async function chen_speciesDelete(chen_req, chen_res) {
   }
 }
 
+async function chen_userList(chen_req, chen_res) {
+  const { chen_page = 1, chen_size = 20 } = chen_req.query;
+  const chen_offset = (parseInt(chen_page, 10) - 1) * parseInt(chen_size, 10);
+  try {
+    const [chen_rows] = await chen_pool.query(
+      'SELECT chen_id, chen_username, chen_nickname, chen_bio, chen_created_at FROM chen_user ORDER BY chen_id DESC LIMIT ? OFFSET ?',
+      [parseInt(chen_size, 10), chen_offset]
+    );
+    const [chen_total] = await chen_pool.query('SELECT COUNT(*) AS cnt FROM chen_user');
+    chen_res.json({ code: 0, msg: 'ok', data: { chen_list: chen_rows, chen_total: chen_total[0].cnt } });
+  } catch (chen_err) {
+    console.error('[chen_admin.userList]', chen_err.message);
+    chen_res.json({ code: 1, msg: '查询失败：' + chen_err.message, data: null });
+  }
+}
+
+async function chen_behaviorList(chen_req, chen_res) {
+  const { chen_page = 1, chen_size = 20 } = chen_req.query;
+  const chen_offset = (parseInt(chen_page, 10) - 1) * parseInt(chen_size, 10);
+  try {
+    const [chen_rows] = await chen_pool.query(
+      `SELECT b.chen_id, b.chen_user_id, u.chen_username, u.chen_nickname,
+              b.chen_species_id, s.chen_name, b.chen_action, b.chen_created_at
+       FROM chen_behavior b
+       LEFT JOIN chen_user u ON u.chen_id = b.chen_user_id
+       LEFT JOIN chen_species s ON s.chen_id = b.chen_species_id
+       ORDER BY b.chen_id DESC LIMIT ? OFFSET ?`,
+      [parseInt(chen_size, 10), chen_offset]
+    );
+    const [chen_total] = await chen_pool.query('SELECT COUNT(*) AS cnt FROM chen_behavior');
+    chen_res.json({ code: 0, msg: 'ok', data: { chen_list: chen_rows, chen_total: chen_total[0].cnt } });
+  } catch (chen_err) {
+    console.error('[chen_admin.behaviorList]', chen_err.message);
+    chen_res.json({ code: 1, msg: '查询失败：' + chen_err.message, data: null });
+  }
+}
+
 module.exports = {
   chen_adminLogin, chen_stats,
+  chen_userList, chen_behaviorList,
   chen_speciesList, chen_speciesCreate, chen_speciesUpdate, chen_speciesDelete,
 };
