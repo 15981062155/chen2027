@@ -1,0 +1,9 @@
+<!-- 临时截图辅助页，截图完成后删除 -->
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head><body>
+<script>
+  localStorage.setItem('chen_admin', JSON.stringify({ chen_id: 1, chen_username: 'admin', chen_real_name: '陈曦' }));
+  var to = new URLSearchParams(location.search).get('to') || 'admin.html';
+  location.replace(to);
+</script>
+</body></html>

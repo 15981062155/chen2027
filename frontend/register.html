@@ -1,5 +1,5 @@
 <!--
-姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -7,38 +7,110 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>注册 · 海洋图册</title>
-  <link rel="stylesheet" href="./css/chen_common.css" />
   <style>
-    body { background: linear-gradient(160deg, #0a2540 0%, #0f4c75 45%, #3282b8 100%); min-height:100vh; display:flex; align-items:center; }
-    .chen-app { max-width: 480px; width: 100%; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      background: #fff;
+      color: #333;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .chen_register_app { width: 100%; max-width: 400px; }
+    .chen_register_brand {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .chen_register_brand h1 {
+      color: #222;
+      font-family: "KaiTi", "STKaiti", "楷体", serif;
+      font-size: 30px;
+      letter-spacing: 3px;
+    }
+    .chen_register_brand p {
+      margin-top: 8px;
+      color: #999;
+      font-family: "KaiTi", "STKaiti", "楷体", serif;
+      font-size: 15px;
+    }
+    .chen_register_field { margin-bottom: 16px; }
+    .chen_register_field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #666;
+      font-size: 13px;
+    }
+    .chen_register_input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      outline: none;
+      background: #f7f8fa;
+      color: #333;
+      font-size: 15px;
+    }
+    .chen_register_input:focus {
+      border-color: #17b9d0;
+      background: #fff;
+    }
+    .chen_register_btn {
+      width: 100%;
+      height: 48px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 24px;
+      background: #17b9d0;
+      color: #fff;
+      font-family: "KaiTi", "STKaiti", "楷体", serif;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .chen_register_link {
+      display: block;
+      margin-top: 18px;
+      color: #17b9d0;
+      font-size: 14px;
+      text-align: center;
+      text-decoration: none;
+    }
+    .chen_register_back {
+      display: block;
+      margin-top: 24px;
+      color: #999;
+      font-size: 13px;
+      text-align: center;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
-  <div class="chen-app">
-    <div class="chen-header">
-      <h1>🌊 加入海洋图册</h1>
-      <p>开启你的蓝色探索之旅</p>
+  <div class="chen_register_app">
+    <div class="chen_register_brand">
+      <h1>加入海洋图册</h1>
+      <p>开启你的水下定格之旅</p>
     </div>
 
-    <div class="chen-card" style="margin-top:20px;">
-      <div class="chen-form-box">
-        <div class="chen-field">
-          <label class="chen-label">👤 用户名（登录用）</label>
-          <input class="chen-input" id="chen_username" placeholder="请输入用户名" />
-        </div>
-        <div class="chen-field">
-          <label class="chen-label">😀 昵称（显示用）</label>
-          <input class="chen-input" id="chen_nickname" placeholder="请输入昵称" />
-        </div>
-        <div class="chen-field">
-          <label class="chen-label">🔑 密码</label>
-          <input class="chen-input" id="chen_password" type="password" placeholder="至少 6 位" />
-        </div>
-        <button class="chen-btn" id="chen_register_btn" style="margin-top:8px;">注 册</button>
-        <a class="chen-btn chen-btn-secondary" href="login.html" style="margin-top:12px; display:block;">已有账号？去登录</a>
-        <a href="index.html" style="display:block; text-align:center; margin-top:16px; color:#0f4c75; font-size:13px;">← 返回首页</a>
-      </div>
+    <div class="chen_register_field">
+      <label for="chen_username">用户名（登录用）</label>
+      <input class="chen_register_input" id="chen_username" placeholder="请输入用户名" />
     </div>
+    <div class="chen_register_field">
+      <label for="chen_nickname">昵称（显示用）</label>
+      <input class="chen_register_input" id="chen_nickname" placeholder="请输入昵称" />
+    </div>
+    <div class="chen_register_field">
+      <label for="chen_password">密码</label>
+      <input class="chen_register_input" id="chen_password" type="password" placeholder="至少 6 位" />
+    </div>
+
+    <button class="chen_register_btn" id="chen_register_btn">注 册</button>
+    <a class="chen_register_link" href="login.html">已有账号？去登录</a>
+    <a class="chen_register_back" href="index.html">← 返回首页</a>
   </div>
 
   <script src="./js/chen_common.js"></script>

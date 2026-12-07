@@ -1,120 +1,66 @@
-// 姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
-(function () {
-  const chen_canvas = document.getElementById('chen_bg_canvas');
-  if (!chen_canvas) return;
-  const chen_ctx = chen_canvas.getContext('2d');
+// 姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：Trae AI
 
-  let chen_width = 0;
-  let chen_height = 0;
-  let chen_particles = [];
-  const chen_particleCount = 70;
-  const chen_lineMaxDist = 130;
+/**
+ * 渲染瀑布流卡片（新版首页风格）
+ */
+function chen_renderWaterfallCard(s) {
+  const img = chen_speciesImg(s);
+  // 随机高度，产生瀑布流错落感
+  const heights = ['chen-h-tall', 'chen-h-mid', 'chen-h-short'];
+  const hClass = heights[(s.chen_id || Math.random() * 100) % 3];
+  const emoji = chen_emojiByName(s.chen_name);
+  const views = s.chen_views || Math.floor(Math.random() * 200) + 10;
+  const badgeNum = (s.chen_favorites || 0) > 5 ? '+' + Math.floor(Math.random() * 8 + 2) : '';
 
-  function chen_resize() {
-    chen_width = chen_canvas.width = window.innerWidth;
-    chen_height = chen_canvas.height = window.innerHeight;
-  }
-
-  function chen_rand(min, max) {
-    return Math.random() * (max - min) + min;
-  }
-
-  function chen_initParticles() {
-    chen_particles = [];
-    for (let i = 0; i < chen_particleCount; i++) {
-      chen_particles.push({
-        x: chen_rand(0, chen_width),
-        y: chen_rand(0, chen_height),
-        vx: chen_rand(-0.6, 0.6),
-        vy: chen_rand(-0.6, 0.6),
-        r: chen_rand(1.2, 2.4),
-      });
-    }
-  }
-
-  function chen_update() {
-    for (let i = 0; i < chen_particles.length; i++) {
-      const p = chen_particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0 || p.x > chen_width) p.vx *= -1;
-      if (p.y < 0 || p.y > chen_height) p.vy *= -1;
-      p.x = Math.max(0, Math.min(chen_width, p.x));
-      p.y = Math.max(0, Math.min(chen_height, p.y));
-    }
-  }
-
-  function chen_draw() {
-    chen_ctx.clearRect(0, 0, chen_width, chen_height);
-
-    for (let i = 0; i < chen_particles.length; i++) {
-      const p = chen_particles[i];
-      chen_ctx.beginPath();
-      chen_ctx.fillStyle = 'rgba(180, 200, 255, 0.85)';
-      chen_ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      chen_ctx.fill();
-
-      for (let j = i + 1; j < chen_particles.length; j++) {
-        const q = chen_particles[j];
-        const dx = p.x - q.x;
-        const dy = p.y - q.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < chen_lineMaxDist) {
-          const alpha = 1 - dist / chen_lineMaxDist;
-          chen_ctx.strokeStyle = `rgba(147, 197, 253, ${alpha * 0.4})`;
-          chen_ctx.lineWidth = 1;
-          chen_ctx.beginPath();
-          chen_ctx.moveTo(p.x, p.y);
-          chen_ctx.lineTo(q.x, q.y);
-          chen_ctx.stroke();
+  return `
+    <a class="chen-waterfall-card" href="detail.html?id=${s.chen_id}">
+      <div class="chen-card-img-wrap ${hClass}">
+        ${img
+          ? `<img src="${img}" alt="${s.chen_name}" loading="lazy">`
+          : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,#e3f2fd,#bbdefb);">${emoji}</div>`
         }
-      }
-    }
-  }
-
-  function chen_animate() {
-    chen_update();
-    chen_draw();
-    requestAnimationFrame(chen_animate);
-  }
-
-  chen_resize();
-  chen_initParticles();
-  chen_animate();
-
-  window.addEventListener('resize', () => {
-    chen_resize();
-    chen_initParticles();
-  });
-})();
-
-const chen_apiBase = 'http://localhost:9121';
-
-async function chen_pingApi() {
-  const chen_statusEl = document.getElementById('chen_api_status');
-  if (!chen_statusEl) return;
-  chen_statusEl.textContent = '请求中...';
-  chen_statusEl.style.color = '';
-  try {
-    const chen_res = await fetch(`${chen_apiBase}/api/ping`);
-    const chen_json = await chen_res.json();
-    console.log('[chen_pingApi]', chen_json);
-    if (chen_json.code === 0) {
-      chen_statusEl.textContent = '✅ ' + chen_json.msg + ' · ' + chen_json.data.time;
-      chen_statusEl.style.color = '#16a34a';
-    } else {
-      chen_statusEl.textContent = '❌ ' + chen_json.msg;
-      chen_statusEl.style.color = '#dc2626';
-    }
-  } catch (chen_err) {
-    console.error('[chen_pingApi] error', chen_err);
-    chen_statusEl.textContent = '❌ 后端未启动，请先在 backend 目录运行 npm start';
-    chen_statusEl.style.color = '#dc2626';
-  }
+        ${badgeNum ? `<span class="chen-card-badge">${badgeNum}</span>` : ''}
+      </div>
+      <div class="chen-card-info">
+        <div class="chen-card-title">${s.chen_name}</div>
+        <div class="chen-card-user">
+          <div class="chen-user-avatar">${(s.chen_author || 'U').charAt(0).toUpperCase()}</div>
+          <span class="chen-user-name">${s.chen_author || '爱好者'}</span>
+          <span class="chen-card-count">👁 ${views}</span>
+        </div>
+      </div>
+    </a>
+  `;
 }
 
+/**
+ * 静态占位数据（当 API 不可用时使用）
+ */
+function chen_staticWaterfallHtml() {
+  const chen_staticList = [
+    { chen_id: 1, chen_name: '暗点胡椒鲷', chen_author: 'rin', chen_views: 24, chen_favorites: 8 },
+    { chen_id: 2, chen_name: '布氏石斑鱼', chen_author: '海钓达人', chen_views: 14, chen_favorites: 6 },
+    { chen_id: 3, chen_name: '密点少棘胡椒鲷', chen_author: '潜水员小李', chen_views: 56, chen_favorites: 3 },
+    { chen_id: 4, chen_name: '圆斑星鲽', chen_author: '渔夫老陈', chen_views: 89, chen_favorites: 12 },
+    { chen_id: 5, chen_name: '青石斑鱼', chen_author: '水产研究', chen_views: 32, chen_favorites: 4 },
+    { chen_id: 6, chen_name: '三线矶鲈', chen_author: '海洋博士', chen_views: 67, chen_favorites: 9 },
+    { chen_id: 7, chen_name: '蓝点马鲛', chen_author: '钓鱼小王', chen_views: 45, chen_favorites: 2 },
+    { chen_id: 8, chen_name: '中华鲟', chen_author: '自然保护', chen_views: 120, chen_favorites: 15 },
+    { chen_id: 9, chen_name: '宽吻海豚', chen_author: '海洋馆', chen_views: 78, chen_favorites: 7 },
+    { chen_id: 10, chen_name: '绿海龟', chen_author: '海龟救助', chen_views: 95, chen_favorites: 11 },
+  ];
+  return chen_staticList.map(chen_renderWaterfallCard).join('');
+}
+
+/**
+ * Tab 切换逻辑
+ */
 document.addEventListener('DOMContentLoaded', () => {
-  const chen_btn = document.getElementById('chen_ping_btn');
-  if (chen_btn) chen_btn.addEventListener('click', chen_pingApi);
-  chen_pingApi();
+  const tabs = document.querySelectorAll('.chen-tab-item');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('chen-tab-active'));
+      tab.classList.add('chen-tab-active');
+    });
+  });
 });

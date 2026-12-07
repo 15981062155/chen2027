@@ -1,0 +1,356 @@
+/* 姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：Tencent Hunyuan Hy */
+
+.chen_nearby_location_tip {
+  position: absolute;
+  left: 50%;
+  top: 100px;
+  z-index: 20;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .86);
+  color: #666;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 13px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.chen_nearby_float_tools {
+  position: absolute;
+  left: 18px;
+  bottom: 24px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chen_nearby_float_tool {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .94);
+  color: #888;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+  cursor: pointer;
+}
+
+.chen_nearby_float_tool:active {
+  background: #f0f0f0;
+}
+
+.chen_nearby_float_tool svg {
+  width: 22px;
+  height: 22px;
+}
+
+.chen_nearby_sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 94px;
+  z-index: 95;
+  padding: 18px 20px 20px;
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, .15);
+  transform: translateY(115%);
+  transition: transform .25s ease;
+}
+
+.chen_nearby_sheet_open {
+  transform: translateY(0);
+}
+
+.chen_nearby_sheet_bar {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 3px;
+  background: #ddd;
+}
+
+.chen_nearby_sheet_close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #f2f2f2;
+  color: #888;
+  font-size: 20px;
+  line-height: 30px;
+  cursor: pointer;
+}
+
+.chen_nearby_sheet_inner {
+  display: flex;
+  gap: 14px;
+}
+
+.chen_nearby_sheet_photo {
+  position: relative;
+  flex: 0 0 108px;
+  height: 108px;
+}
+
+.chen_nearby_sheet_photo img {
+  width: 108px;
+  height: 108px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.chen_nearby_sheet_distance {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .6);
+  color: #fff;
+  font-size: 11px;
+}
+
+.chen_nearby_sheet_meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.chen_nearby_sheet_meta h3 {
+  margin: 2px 0 4px;
+  color: #222;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 21px;
+}
+
+.chen_nearby_sheet_latin {
+  margin: 0 0 10px;
+  color: #999;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.chen_nearby_sheet_user {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  color: #888;
+  font-size: 12px;
+}
+
+.chen_nearby_sheet_user img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chen_nearby_sheet_link {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 18px;
+  background: #17b9d0;
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.chen_nearby_sheet_link:active {
+  background: #129fb4;
+}
+
+/* ---------- 地图标注点（有鱼的地方） ---------- */
+.chen_map_marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.chen_map_marker_photo {
+  display: block;
+  width: 58px;
+  height: 58px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .28);
+}
+
+.chen_map_marker_photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chen_map_marker_label {
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .95);
+  color: #333;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+}
+
+.chen_map_marker_active .chen_map_marker_photo {
+  border-color: #17b9d0;
+  box-shadow: 0 0 0 4px rgba(23, 185, 208, .3), 0 3px 12px rgba(0, 0, 0, .28);
+}
+
+.chen_map_marker_active .chen_map_marker_label {
+  background: #17b9d0;
+  color: #fff;
+}
+
+/* ---------- 我的位置 ---------- */
+.chen_map_me {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #1a73e8;
+  box-shadow: 0 0 0 6px rgba(26, 115, 232, .2), 0 1px 4px rgba(0, 0, 0, .3);
+  will-change: transform;
+  z-index: 9;
+}
+
+.chen_map_me::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(26, 115, 232, .45);
+  border-radius: 50%;
+  animation: chenMapPulse 2s ease-out infinite;
+}
+
+@keyframes chenMapPulse {
+  0% { transform: scale(.5); opacity: .9; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ---------- 人气物种角标 ---------- */
+.chen_map_hot_tag {
+  position: absolute;
+  top: 104px;
+  right: 18px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .94);
+  color: #333;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+}
+
+.chen_map_hot_tag svg {
+  width: 20px;
+  height: 20px;
+  fill: #ff4d4f;
+  stroke: #ff4d4f;
+}
+
+/* ---------- 比例尺 ---------- */
+.chen_map_scale {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .86);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .12);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.chen_map_scale_bar {
+  display: block;
+  width: 80px;
+  height: 4px;
+  border: 1px solid #888;
+  border-top: none;
+  background: linear-gradient(to right, #888 0 1px, transparent 1px calc(100% - 1px), #888 calc(100% - 1px));
+}
+
+.chen_map_scale_text {
+  color: #666;
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* ---------- 缩放按钮 ---------- */
+.chen_map_zoom_ctrl {
+  position: absolute;
+  right: 18px;
+  bottom: 24px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .16);
+}
+
+.chen_map_zoom_btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #444;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chen_map_zoom_btn + .chen_map_zoom_btn {
+  border-top: 1px solid #eee;
+}
+
+.chen_map_zoom_btn:active {
+  background: #f2f2f2;
+}
+
+@media (max-width: 600px) {
+  .chen_map_marker_photo { width: 52px; height: 52px; }
+  .chen_map_marker_label { font-size: 11px; padding: 2px 8px; }
+  .chen_map_hot_tag { top: 96px; font-size: 13px; }
+  .chen_map_scale { bottom: 88px; }
+}

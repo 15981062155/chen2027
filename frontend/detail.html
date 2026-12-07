@@ -1,105 +1,177 @@
 <!--
-姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：Tencent Hunyuan Hy
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>物种详情 · 海洋图册</title>
-  <link rel="stylesheet" href="./css/chen_style.css" />
-  <link rel="stylesheet" href="./css/chen_common.css" />
+  <title>详情 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_detail_style.css" />
 </head>
 <body>
-  <canvas id="chen_bg_canvas"></canvas>
+  <div class="chen_detail_app">
+    <header class="chen_detail_header">
+      <a class="chen_detail_back" href="javascript:history.back()" aria-label="返回">‹</a>
+      <div class="chen_detail_heading">详情</div>
+      <a class="chen_detail_more" href="discover.html" aria-label="更多">•••</a>
+    </header>
 
-  <div class="chen-app">
-    <a class="chen-back" href="javascript:history.back()">← 返回</a>
+    <main class="chen_detail_body" id="chen_detail_body"></main>
 
-    <div id="chen_detail"></div>
-
-    <nav class="chen-bottom-nav">
-      <a class="chen-nav-item" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
-      <a class="chen-nav-item" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
-      <a class="chen-nav-item" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
-      <a class="chen-nav-item" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
-      <a class="chen-nav-item" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
-    </nav>
+    <div class="chen_comment_bar">
+      <input class="chen_comment_input" id="chen_comment_input" type="text" placeholder="评论" />
+      <span class="chen_comment_face" aria-hidden="true">☺</span>
+      <span class="chen_comment_send" id="chen_comment_send">发布</span>
+    </div>
   </div>
 
-  <script src="./js/chen_main.js"></script>
-  <script src="./js/chen_common.js"></script>
+  <script src="./js/chen_card_data.js"></script>
   <script>
-    const id = new URLSearchParams(location.search).get('id');
-    if (!id) location.href = 'list.html';
+    function chen_showToast(chen_msg) {
+      const chenToast = document.createElement('div');
+      chenToast.textContent = chen_msg;
+      chenToast.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;z-index:99;font-size:14px;';
+      document.body.appendChild(chenToast);
+      setTimeout(() => chenToast.remove(), 1500);
+    }
 
-    const detail = document.getElementById('chen_detail');
-    detail.innerHTML = '<div class="chen-loading">加载中...</div>';
+    document.addEventListener('DOMContentLoaded', () => {
+      const chenId = new URLSearchParams(location.search).get('id');
+      const chenDetailBody = document.getElementById('chen_detail_body');
+      const chenItem = chen_getCardById(chenId);
 
-    (async () => {
-      const res = await chen_fetch('/api/species/' + id);
-      if (res.code !== 0) { detail.innerHTML = '<div class="chen-empty"><div class="chen-emoji">❓</div><p>未找到该物种</p></div>'; return; }
-      const s = res.data;
-      const img = chen_speciesImg(s);
-      const fav = await chen_fetch('/api/behavior/is-fav?chen_user_id=' + chen_user.id() + '&chen_species_id=' + s.chen_id);
-      const favOn = fav.data && fav.data.chen_fav;
+      if (!chenItem) {
+        console.error('未找到详情页数据', chenId);
+        chenDetailBody.innerHTML = '<div class="chen_intro_card"><h3>未找到该记录</h3><p>请从首页卡片重新进入详情。</p></div>';
+        return;
+      }
 
-      detail.innerHTML = `
-        <div style="margin: 12px 16px; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, #0f4c75, #3282b8); aspect-ratio: 16/10; display:flex; align-items:center; justify-content:center;">
-          ${img ? `<img src="${img}" style="width:100%; height:100%; object-fit:cover;">` : `<span style="font-size:80px;">${chen_emojiByName(s.chen_name)}</span>`}
-        </div>
+      console.log('详情页数据', chenItem);
 
-        <div class="chen-card">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-            <span class="chen-tag">${s.chen_category}</span>
-            <span style="font-size:12px; color:#888;">👁 ${s.chen_views} · ❤ ${s.chen_favorites}</span>
+      const chenOptions = chenItem.chen_tags.map((chenTag) => `
+        <div class="chen_detail_option">
+          <div>
+            <strong>${chen_escapeHtml(chenTag.chen_name)}</strong>
+            <small>${chen_escapeHtml(chenItem.chen_latin)}</small>
           </div>
-          <h2 style="font-size:22px; color:#0f4c75; margin-bottom:4px;">${s.chen_name}</h2>
-          <p style="font-size:13px; color:#888; font-style:italic;">${s.chen_latin || ''}</p>
-        </div>
-
-        <div class="chen-card">
-          <h3 style="font-size:15px; color:#0f4c75; margin-bottom:10px;">📝 科普介绍</h3>
-          <p style="font-size:14px; color:#333; line-height:1.7;">${s.chen_intro || '暂无介绍'}</p>
-        </div>
-
-        ${s.chen_fact ? `<div class="chen-card">
-          <h3 style="font-size:15px; color:#0f4c75; margin-bottom:10px;">💡 冷知识</h3>
-          <p style="font-size:14px; color:#333; line-height:1.7;">${s.chen_fact}</p>
-        </div>` : ''}
-
-        <div class="chen-card">
-          <h3 style="font-size:15px; color:#0f4c75; margin-bottom:10px;">🌊 栖息信息</h3>
-          <div style="font-size:14px; color:#333; line-height:2;">
-            <div>🗺️ 栖息地：${s.chen_habitat || '未知'}</div>
-            <div>🌊 栖息深度：${s.chen_depth_min != null ? s.chen_depth_min + 'm' : '?'} ~ ${s.chen_depth_max != null ? s.chen_depth_max + 'm' : '?'}</div>
+          <div>
+            ${chenTag.chen_count ? `<span class="chen_option_count">+${chenTag.chen_count}</span>` : ''}
+            <span class="chen_sort_icon">⇅</span>
           </div>
         </div>
+      `).join('');
 
-        <div style="padding: 0 16px; margin-bottom: 90px;">
-          <button class="chen-btn ${favOn ? 'chen-btn-danger' : ''}" id="chen_fav_btn">
-            ${favOn ? '❤ 已收藏 · 取消收藏' : '🤍 收藏'}
-          </button>
-        </div>
+      chenDetailBody.innerHTML = `
+        <section class="chen_detail_user_row">
+          <img class="chen_detail_avatar" src="${chenItem.chen_avatar}" alt="${chen_escapeHtml(chenItem.chen_user)} 的头像" />
+          <div class="chen_detail_user_meta">
+            <div class="chen_detail_user_name">
+              ${chen_escapeHtml(chenItem.chen_user)}
+              <span class="chen_level_tag">美味LV.2</span>
+            </div>
+            <span class="chen_detail_time">12-05 10:38</span>
+          </div>
+          <div class="chen_detail_coin">悬赏鱼币 1.0 <span class="chen_coin_icon"></span></div>
+        </section>
+
+        <h1 class="chen_detail_species_title">
+          ${chen_escapeHtml(chenItem.chen_name)} <span class="chen_detail_category">@${chen_escapeHtml(chenItem.chen_category)}</span>
+        </h1>
+
+        <section class="chen_detail_gallery">
+          <img src="${chenItem.chen_image}" alt="${chen_escapeHtml(chenItem.chen_name)} 主图" />
+          <img src="./images/chen_detail_fish_01.jpg" alt="${chen_escapeHtml(chenItem.chen_name)} 侧视图" />
+          <img src="./images/chen_detail_fish_02.jpg" alt="${chen_escapeHtml(chenItem.chen_name)} 细节图" />
+          <img src="${chenItem.chen_image}" alt="${chen_escapeHtml(chenItem.chen_name)} 记录图" />
+        </section>
+
+        <section class="chen_detail_option_list">
+          ${chenOptions}
+        </section>
+
+        <div class="chen_detail_note">${chen_escapeHtml(chenItem.chen_note)}</div>
+
+        <button class="chen_add_option" id="chen_add_option">＋ 新增选项</button>
+
+        <section class="chen_intro_card">
+          <h3>物种介绍</h3>
+          <p>${chen_escapeHtml(chenItem.chen_intro)}</p>
+        </section>
+
+        <section class="chen_detail_cards">
+          <div class="chen_detail_info_card">
+            <strong>专属鉴定（0）</strong>
+            <span>邀请专家鉴定 <a href="list.html">去购买</a></span>
+          </div>
+          <div class="chen_detail_info_card">
+            <strong>悬赏鉴定（0）</strong>
+            <span>待开启悬赏 <a href="identify.html">去悬赏</a></span>
+          </div>
+        </section>
+
+        <section class="chen_detail_stats">
+          <span class="chen_stat_item">♡ <b id="chen_like_count">0</b></span>
+          <span class="chen_stat_item">◉ ${chenItem.chen_views}</span>
+          <span class="chen_stat_item">↗ 1</span>
+          <span class="chen_stat_item">评 4</span>
+        </section>
+
+        <nav class="chen_detail_tabs">
+          <div class="chen_detail_tab chen_detail_tab_active" data-chen-tab="comment">评论</div>
+          <div class="chen_detail_tab" data-chen-tab="info">信息</div>
+        </nav>
+
+        <section class="chen_detail_comment" data-chen-panel="comment">
+          <img class="chen_comment_avatar" src="${chenItem.chen_avatar}" alt="" />
+          <div class="chen_comment_body">
+            <strong>鲸鲀不可</strong>
+            <p>${chen_escapeHtml(chenItem.chen_note)}</p>
+          </div>
+        </section>
+
+        <section class="chen_intro_card" data-chen-panel="info" hidden>
+          <h3>${chen_escapeHtml(chenItem.chen_name)} · 冷知识</h3>
+          <p>${chen_escapeHtml(chenItem.chen_fact)}</p>
+          <p>栖息地：${chen_escapeHtml(chenItem.chen_habitat)}</p>
+        </section>
       `;
 
-      document.getElementById('chen_fav_btn').addEventListener('click', async () => {
-        const u = chen_user.get();
-        if (!u) { chen_toast('请先登录'); setTimeout(()=>location.href='login.html', 600); return; }
-        const action = favOn ? 'unfav' : 'fav';
-        const r = await chen_fetch('/api/behavior/log', {
-          method: 'POST',
-          body: { chen_user_id: u.chen_id, chen_species_id: s.chen_id, chen_action: action },
+      const chenTabs = document.querySelectorAll('.chen_detail_tab');
+      const chenPanels = document.querySelectorAll('[data-chen-panel]');
+      chenTabs.forEach((chenTab) => {
+        chenTab.addEventListener('click', () => {
+          chenTabs.forEach((chenOtherTab) => chenOtherTab.classList.remove('chen_detail_tab_active'));
+          chenTab.classList.add('chen_detail_tab_active');
+          chenPanels.forEach((chenPanel) => {
+            chenPanel.hidden = chenPanel.dataset.chenPanel !== chenTab.dataset.chenTab;
+          });
         });
-        if (r.code === 0) {
-          favOn = !favOn;
-          chen_toast(favOn ? '已收藏 ❤' : '已取消收藏');
-          location.reload();
-        } else {
-          chen_toast(r.msg);
-        }
       });
-    })();
+
+      const chenLike = chenDetailBody.querySelector('.chen_stat_item');
+      chenLike.style.cursor = 'pointer';
+      let chenLiked = false;
+      chenLike.addEventListener('click', () => {
+        chenLiked = !chenLiked;
+        document.getElementById('chen_like_count').textContent = chenLiked ? '1' : '0';
+        chen_showToast(chenLiked ? '已点赞' : '已取消点赞');
+      });
+
+      document.getElementById('chen_add_option').addEventListener('click', () => {
+        chen_showToast('新增选项功能演示');
+      });
+
+      document.getElementById('chen_comment_send').addEventListener('click', () => {
+        const chenInput = document.getElementById('chen_comment_input');
+        if (!chenInput.value.trim()) {
+          chen_showToast('请输入评论内容');
+          return;
+        }
+        chen_showToast('评论已发布');
+        chenInput.value = '';
+      });
+    });
   </script>
 </body>
 </html>

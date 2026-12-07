@@ -1,0 +1,217 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：Tencent Hunyuan Hy
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>发现 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_pages_style.css" />
+</head>
+<body data-chen-page="discover">
+  <div class="chen_pages_app chen_full_screen">
+    <header class="chen_discover_head chen_hand_font">
+      <a class="chen_discover_tab chen_discover_tab_active" href="discover.html">企业</a>
+      <a class="chen_discover_tab" href="list.html">商品</a>
+    </header>
+
+    <div class="chen_discover_search_row">
+      <a class="chen_discover_search chen_hand_font" href="search.html">⌕ 搜索企业</a>
+      <a class="chen_discover_add" href="identify.html" aria-label="新增">＋</a>
+    </div>
+
+    <section class="chen_discover_categories" aria-label="企业分类">
+      <a class="chen_discover_category chen_dcat_1" href="discover.html?cat=水产养殖" aria-label="水产养殖"></a>
+      <a class="chen_discover_category chen_dcat_2" href="discover.html?cat=观赏水族" aria-label="观赏水族"></a>
+      <a class="chen_discover_category chen_dcat_3" href="discover.html?cat=垂钓路亚" aria-label="垂钓路亚"></a>
+      <a class="chen_discover_category chen_dcat_4" href="discover.html?cat=加工流通" aria-label="加工流通"></a>
+      <a class="chen_discover_category chen_dcat_5" href="discover.html?cat=设施装备" aria-label="设施装备"></a>
+      <a class="chen_discover_category chen_dcat_6" href="discover.html?cat=信息科技" aria-label="信息科技"></a>
+      <a class="chen_discover_category chen_dcat_7" href="discover.html?cat=科研院校" aria-label="科研院校"></a>
+      <a class="chen_discover_category chen_dcat_8" href="discover.html?cat=出版发行" aria-label="出版发行"></a>
+      <a class="chen_discover_category chen_dcat_9" href="discover.html?cat=资源养护" aria-label="资源养护"></a>
+      <a class="chen_discover_category chen_dcat_10" href="discover.html?cat=其他" aria-label="其他"></a>
+    </section>
+
+    <div class="chen_chips" id="chen_company_chips" hidden></div>
+
+    <main class="chen_discover_cards">
+      <a class="chen_discover_card" href="detail.html?id=112">
+        <div class="chen_discover_media">
+          <img src="./images/chen_discover_conch.jpg" alt="和北极甜虾一起打捞上来的物种" />
+        </div>
+        <div class="chen_discover_card_body">
+          <div class="chen_discover_desc">和北极甜虾一起打捞上来的物种</div>
+          <div class="chen_discover_card_footer">
+            <img class="chen_discover_avatar" src="./images/chen_card_avatar_green.jpg" alt="" />
+            <span>KanYu64425</span>
+            <span class="chen_discover_views">◉ 0</span>
+            <svg class="chen_discover_comment" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" /></svg>
+          </div>
+        </div>
+      </a>
+
+      <a class="chen_discover_card chen_discover_card_tall" href="detail.html?id=111">
+        <div class="chen_discover_media">
+          <img src="./images/chen_discover_fish.jpg" alt="小鱼" />
+          <span class="chen_discover_badge"></span>
+        </div>
+        <div class="chen_discover_card_body">
+          <div class="chen_discover_desc">小鱼</div>
+          <div class="chen_discover_card_footer">
+            <img class="chen_discover_avatar" src="./images/chen_card_avatar_orange.jpg" alt="" />
+            <span>咸慧斌</span>
+            <span class="chen_discover_views">◉ 0</span>
+            <svg class="chen_discover_comment" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" /></svg>
+          </div>
+        </div>
+      </a>
+
+      <a class="chen_discover_card chen_discover_card_short" href="detail.html?id=115">
+        <div class="chen_discover_media">
+          <img src="./images/chen_discover_chopsticks.jpg" alt="溪流中的鱼" />
+          <span class="chen_discover_card_plus" aria-hidden="true">＋</span>
+        </div>
+        <div class="chen_discover_card_body">
+          <div class="chen_discover_desc">溪流中的鱼</div>
+          <div class="chen_discover_card_footer">
+            <img class="chen_discover_avatar" src="./images/chen_card_avatar_green.jpg" alt="" />
+            <span>cheng T7</span>
+            <span class="chen_discover_views">◉ 6</span>
+            <svg class="chen_discover_comment" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" /></svg>
+          </div>
+        </div>
+      </a>
+    </main>
+  </div>
+
+  <nav class="chen_nav_bar" aria-label="底部导航">
+    <a class="chen_nav_item" data-chen-nav="chen_nav_dynamic" href="index.html" aria-label="动态">
+      <img src="./images/chen_nav_dynamic_gray.png" data-blue="./images/chen_nav_dynamic_blue.png" data-gray="./images/chen_nav_dynamic_gray.png" alt="动态" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_near" href="nearby.html" aria-label="附近">
+      <img src="./images/chen_nav_near_gray.png" data-blue="./images/chen_nav_near_blue.png" data-gray="./images/chen_nav_near_gray.png" alt="附近" />
+    </a>
+    <a class="chen_nav_item chen_nav_camera" data-chen-nav="chen_nav_camera" href="camera.html" aria-label="拍照">
+      <img src="./images/chen_nav_camera_gray.png" data-blue="./images/chen_nav_camera_blue.png" data-gray="./images/chen_nav_camera_gray.png" alt="拍照" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_discover" href="discover.html" aria-label="发现">
+      <img src="./images/chen_nav_discover_gray.png" data-blue="./images/chen_nav_discover_blue.png" data-gray="./images/chen_nav_discover_gray.png" alt="发现" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_profile" href="profile.html" aria-label="我的">
+      <img src="./images/chen_nav_profile_gray.png" data-blue="./images/chen_nav_profile_blue.png" data-gray="./images/chen_nav_profile_gray.png" alt="我的" />
+    </a>
+  </nav>
+
+  <script src="./js/chen_card_data.js"></script>
+  <script src="./js/chen_company_data.js"></script>
+  <script src="./js/chen_bottom_nav.js"></script>
+  <script>
+    // 企业分类：?cat= 显示该分类企业，?id= 显示企业详情，默认展示动态卡片
+    document.addEventListener('DOMContentLoaded', () => {
+      const chenParams = new URLSearchParams(location.search);
+      const chenCat = chenParams.get('cat') || '';
+      const chenOrgId = chenParams.get('id') || '';
+      const chenGrid = document.querySelector('.chen_discover_cards');
+      const chenChips = document.getElementById('chen_company_chips');
+
+      if (chenOrgId) {
+        chen_showCompanyDetail(chenOrgId);
+        return;
+      }
+
+      if (chenCat) {
+        const chenList = chen_company_items.filter((chenItem) => chenItem.chen_category === chenCat);
+        chenChips.hidden = false;
+        chenChips.innerHTML = ['全部', ...chen_company_categories].map((chenName) => {
+          const chenTarget = chenName === '全部' ? 'discover.html' : 'discover.html?cat=' + encodeURIComponent(chenName);
+          const chenActive = chenName === chenCat ? ' chen_chip_active' : '';
+          return `<a class="chen_chip${chenActive}" href="${chenTarget}">${chen_escapeHtml(chenName)}</a>`;
+        }).join('');
+        chenGrid.innerHTML = chenList.length
+          ? chenList.map(chen_companyCard).join('')
+          : '<p class="chen_company_stats">该分类下还没有企业，欢迎推荐。</p>';
+        console.log('企业分类', chenCat, '共', chenList.length, '家');
+        return;
+      }
+
+      // 默认动态：追加更多示例卡片，保持网格均匀分布
+      const chenMoreIds = [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 113, 114];
+      chenMoreIds.forEach((chenId) => {
+        const chenItem = chen_getCardById(chenId);
+        if (!chenItem) return;
+        const chenCard = document.createElement('a');
+        chenCard.className = 'chen_discover_card';
+        chenCard.href = 'detail.html?id=' + chenItem.chen_id;
+        chenCard.innerHTML = `
+          <div class="chen_discover_media">
+            <img src="${chenItem.chen_image}" alt="${chen_escapeHtml(chenItem.chen_name)}" />
+          </div>
+          <div class="chen_discover_card_body">
+            <div class="chen_discover_desc">${chen_escapeHtml(chenItem.chen_name)} · ${chen_escapeHtml(chenItem.chen_category)}</div>
+            <div class="chen_discover_card_footer">
+              <img class="chen_discover_avatar" src="${chenItem.chen_avatar}" alt="" />
+              <span>${chen_escapeHtml(chenItem.chen_user)}</span>
+              <span class="chen_discover_views">◉ ${chenItem.chen_views}</span>
+              <svg class="chen_discover_comment" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" /></svg>
+            </div>
+          </div>`;
+        chenGrid.appendChild(chenCard);
+      });
+      console.log('发现页卡片数量', document.querySelectorAll('.chen_discover_card').length);
+    });
+
+    function chen_companyCard(chenItem) {
+      const chenLink = 'discover.html?id=' + chenItem.chen_id + '&cat=' + encodeURIComponent(chenItem.chen_category);
+      return `
+        <a class="chen_discover_card" href="${chenLink}">
+          <div class="chen_discover_media">
+            <img src="${chenItem.chen_image}" alt="${chen_escapeHtml(chenItem.chen_name)}" />
+          </div>
+          <div class="chen_discover_card_body">
+            <div class="chen_discover_desc">${chen_escapeHtml(chenItem.chen_name)}</div>
+            <div class="chen_discover_card_footer">
+              <span class="chen_company_tag">${chen_escapeHtml(chenItem.chen_category)}</span>
+              <span class="chen_company_city">${chen_escapeHtml(chenItem.chen_city)}</span>
+              <span class="chen_discover_views">◉ ${chenItem.chen_views}</span>
+            </div>
+          </div>
+        </a>`;
+    }
+
+    function chen_showCompanyDetail(chenOrgId) {
+      const chenGrid = document.querySelector('.chen_discover_cards');
+      const chenOrg = chen_getCompanyById(chenOrgId);
+      document.querySelector('.chen_discover_search_row').hidden = true;
+      document.querySelector('.chen_discover_categories').hidden = true;
+      chenGrid.className = 'chen_company_detail';
+
+      if (!chenOrg) {
+        chenGrid.innerHTML = '<a class="chen_company_back" href="discover.html">‹ 返回企业列表</a><p class="chen_company_stats">未找到该企业。</p>';
+        return;
+      }
+
+      chenGrid.innerHTML = `
+        <a class="chen_company_back" href="discover.html?cat=${encodeURIComponent(chenOrg.chen_category)}">‹ 返回${chen_escapeHtml(chenOrg.chen_category)}企业</a>
+        <img class="chen_company_cover" src="${chenOrg.chen_image}" alt="${chen_escapeHtml(chenOrg.chen_name)}" />
+        <h2 class="chen_company_name">${chen_escapeHtml(chenOrg.chen_name)}</h2>
+        <div class="chen_company_meta">${chen_escapeHtml(chenOrg.chen_category)} · ${chen_escapeHtml(chenOrg.chen_city)}</div>
+        <section class="chen_company_section">
+          <h3>企业介绍</h3>
+          <p>${chen_escapeHtml(chenOrg.chen_intro)}</p>
+        </section>
+        <section class="chen_company_section">
+          <h3>主营内容</h3>
+          <div class="chen_company_products">${chenOrg.chen_products.map((chenProduct) => `<span>${chen_escapeHtml(chenProduct)}</span>`).join('')}</div>
+        </section>
+        <section class="chen_company_section">
+          <h3>联系与到访</h3>
+          <p>通过海洋图册平台客服预约联系，营业与接待时间以企业公告为准。</p>
+        </section>
+        <div class="chen_company_stats">◉ ${chenOrg.chen_views} 次浏览 · 收藏 0</div>`;
+      console.log('企业详情', chenOrg);
+    }
+  </script>
+</body>
+</html>

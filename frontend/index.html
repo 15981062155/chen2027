@@ -1,75 +1,139 @@
 <!--
-姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：Tencent Hunyuan Hy
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f4c75" />
-  <title>海洋图册 · 首页</title>
-  <link rel="stylesheet" href="./css/chen_style.css" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>海洋图册 · 鉴定</title>
   <link rel="stylesheet" href="./css/chen_common.css" />
+  <link rel="stylesheet" href="./css/chen_style.css" />
+  <link rel="stylesheet" href="./css/chen_index_style.css" />
 </head>
 <body>
-  <canvas id="chen_bg_canvas"></canvas>
+  <div class="chen_app chen-white-bg chen_index_app">
 
-  <div class="chen-app">
-    <div class="chen-header">
-      <h1>🌊 海洋图册</h1>
-      <p>探索神秘的蓝色星球</p>
-    </div>
+    <img class="chen_status_capture" src="./images/chen_target_status.jpg" alt="手机状态栏" />
 
-    <div class="chen-card">
-      <div style="display:flex; gap:8px; padding: 6px 0;">
-        <a href="search.html" style="flex:1; display:flex; align-items:center; background:rgba(15,76,117,.08); padding:10px 14px; border-radius:12px; color:#666; font-size:14px;">
-          <span style="margin-right:6px;">🔍</span>搜索海洋生物...
-        </a>
-        <a href="identify.html" style="padding:10px 16px; background:linear-gradient(135deg,#0f4c75,#3282b8); color:#fff; border-radius:12px; font-size:14px; font-weight:600;">📷 识图</a>
-      </div>
-    </div>
+    <header class="chen_search_bar">
+      <a class="chen_search_link" href="search.html" aria-label="搜索">
+        <img class="chen_search_icon_capture" src="./images/chen_target_search_icon.png" alt="" />
+        <span class="chen_search_placeholder">搜索海洋图册/鉴定/文章/百科</span>
+      </a>
+      <a class="chen_add_circle" href="identify.html" aria-label="新增鉴定">＋</a>
+    </header>
 
-    <div style="padding: 0 16px; margin-top: 8px;">
-      <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:10px;">
-        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=鱼类">🐟<div style="font-size:12px; margin-top:6px; font-weight:600;">鱼类</div></a>
-        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=哺乳动物">🐋<div style="font-size:12px; margin-top:6px; font-weight:600;">哺乳动物</div></a>
-        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=爬行动物">🐢<div style="font-size:12px; margin-top:6px; font-weight:600;">爬行动物</div></a>
-        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=海鸟">🐧<div style="font-size:12px; margin-top:6px; font-weight:600;">海鸟</div></a>
-        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=甲壳类">🦀<div style="font-size:12px; margin-top:6px; font-weight:600;">甲壳类</div></a>
-        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=软体">🐙<div style="font-size:12px; margin-top:6px; font-weight:600;">软体</div></a>
-        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html?cat=珊瑚">🪸<div style="font-size:12px; margin-top:6px; font-weight:600;">珊瑚</div></a>
-        <a class="chen-grid-item" style="aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:36px;" href="list.html">🌊<div style="font-size:12px; margin-top:6px; font-weight:600;">全部</div></a>
-      </div>
-    </div>
-
-    <div style="margin: 20px 0 8px; color:#fff; padding: 0 20px; font-size:16px; font-weight:700; text-shadow:0 2px 8px rgba(0,0,0,.3);">🔥 热门物种</div>
-    <div id="chen_hot" class="chen-grid"></div>
-
-    <div style="margin: 20px 0 8px; color:#fff; padding: 0 20px; font-size:16px; font-weight:700; text-shadow:0 2px 8px rgba(0,0,0,.3);">🆕 最新收录</div>
-    <div id="chen_latest" class="chen-grid"></div>
-
-    <nav class="chen-bottom-nav">
-      <a class="chen-nav-item active" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
-      <a class="chen-nav-item" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
-      <a class="chen-nav-item" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
-      <a class="chen-nav-item" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
-      <a class="chen-nav-item" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
+    <nav class="chen_tab_row" aria-label="内容分类">
+      <a class="chen_tab_item" href="index.html">精选</a>
+      <a class="chen_tab_item" href="list.html">海洋图册</a>
+      <a class="chen_tab_item chen_tab_active" href="identify.html">
+        鉴定<span class="chen_tab_chevron">⌄</span><span class="chen_tab_line"></span>
+      </a>
+      <a class="chen_tab_item" href="discover.html">社区</a>
+      <a class="chen_tab_item" href="list.html">百科</a>
     </nav>
+
+    <section class="chen_categories" aria-label="物种分类">
+      <a class="chen_category" href="list.html?cat=海水鱼"><img src="./images/chen_fish_10.jpg" alt="海水鱼" /></a>
+      <a class="chen_category" href="list.html?cat=淡水鱼"><img src="./images/chen_fish_07.jpg" alt="淡水鱼" /></a>
+      <a class="chen_category" href="list.html?cat=软骨鱼"><img src="./images/chen_fish_09.jpg" alt="软骨鱼" /></a>
+      <a class="chen_category" href="list.html?cat=甲壳类"><img src="./images/chen_fish_05.jpg" alt="甲壳类" /></a>
+      <a class="chen_category" href="list.html?cat=软体类"><img src="./images/chen_fish_08.jpg" alt="软体类" /></a>
+      <a class="chen_category" href="list.html?cat=植物类"><img src="./images/chen_fish_12.jpg" alt="植物类" /></a>
+      <a class="chen_category" href="list.html?cat=珊瑚类"><img src="./images/chen_fish_11.jpg" alt="珊瑚类" /></a>
+      <a class="chen_category" href="list.html?cat=两栖类"><img src="./images/chen_fish_03.jpg" alt="两栖类" /></a>
+      <a class="chen_category" href="list.html?cat=鸟兽类"><img src="./images/chen_fish_01.jpg" alt="鸟兽类" /></a>
+      <a class="chen_category" href="list.html?cat=其他"><img src="./images/chen_fish_13.jpg" alt="其他类" /></a>
+    </section>
+
+    <main class="chen_cards" id="chen_cards"></main>
+
+    <div class="chen_float_actions">
+      <a class="chen_float_button chen_trophy_button" href="profile.html" aria-label="排行榜">
+        <img src="./images/chen_fish_02.jpg" alt="" />
+      </a>
+      <a class="chen_float_button chen_add_button" href="identify.html" aria-label="拍照鉴定">
+        <img src="./images/chen_fish_04.jpg" alt="" />
+      </a>
+    </div>
+
+    <nav class="chen_nav_bar" aria-label="底部导航">
+      <a class="chen_nav_item chen_nav_active" href="index.html" aria-label="动态">
+        <img src="./images/chen_nav_dynamic_blue.png" data-blue="./images/chen_nav_dynamic_blue.png" data-gray="./images/chen_nav_dynamic_gray.png" alt="动态" />
+      </a>
+      <a class="chen_nav_item" href="nearby.html" aria-label="附近">
+        <img src="./images/chen_nav_near_gray.png" data-blue="./images/chen_nav_near_blue.png" data-gray="./images/chen_nav_near_gray.png" alt="附近" />
+      </a>
+      <a class="chen_nav_item chen_nav_camera" href="camera.html" aria-label="拍照">
+        <img src="./images/chen_nav_camera_gray.png" data-blue="./images/chen_nav_camera_blue.png" data-gray="./images/chen_nav_camera_gray.png" alt="拍照" />
+      </a>
+      <a class="chen_nav_item" href="discover.html" aria-label="发现">
+        <img src="./images/chen_nav_discover_gray.png" data-blue="./images/chen_nav_discover_blue.png" data-gray="./images/chen_nav_discover_gray.png" alt="发现" />
+      </a>
+      <a class="chen_nav_item" href="profile.html" aria-label="我的">
+        <img src="./images/chen_nav_profile_gray.png" data-blue="./images/chen_nav_profile_blue.png" data-gray="./images/chen_nav_profile_gray.png" alt="我的" />
+      </a>
+    </nav>
+
   </div>
 
-  <script src="./js/chen_main.js"></script>
-  <script src="./js/chen_common.js"></script>
+  <script src="./js/chen_card_data.js"></script>
   <script>
-    (async () => {
-      const [hot, latest] = await Promise.all([
-        chen_fetch('/api/species?size=8'),
-        chen_fetch('/api/species?page=1&size=4'),
-      ]);
-      const hotEl = document.getElementById('chen_hot');
-      const latEl = document.getElementById('chen_latest');
-      hotEl.innerHTML = (hot.data || []).map(chen_renderSpeciesCard).join('') || '<div class="chen-empty"><div class="chen-emoji">📭</div><p>暂无数据</p></div>';
-      latEl.innerHTML = (latest.data || []).map(chen_renderSpeciesCard).join('') || '';
-    })();
+    document.addEventListener('DOMContentLoaded', () => {
+      const chenCards = document.getElementById('chen_cards');
+      chenCards.innerHTML = chen_card_items.map((chenItem) => `
+        <a class="chen_card" href="detail.html?id=${chenItem.chen_id}">
+          <div class="chen_card_cover ${chenItem.chen_cover}">
+            <img src="${chenItem.chen_image}" alt="${chen_escapeHtml(chenItem.chen_name)}" />
+            ${chenItem.chen_badge ? '<span class="chen_card_badge"></span>' : ''}
+            ${chenItem.chen_gallery ? '<span class="chen_gallery_mark" aria-hidden="true">▤</span>' : ''}
+          </div>
+          <div class="chen_card_body">
+            <div class="chen_tag_list">${chen_renderCardTags(chenItem)}</div>
+            <div class="chen_card_footer">
+              <img class="chen_avatar" src="${chenItem.chen_avatar}" alt="${chen_escapeHtml(chenItem.chen_user)} 的头像" />
+              <span class="chen_author">${chen_escapeHtml(chenItem.chen_user)}</span>
+              <span class="chen_eye_icon" aria-hidden="true">
+                <svg viewBox="0 0 28 18"><ellipse cx="14" cy="9" rx="11" ry="6.5" /><circle cx="14" cy="9" r="3.3" /></svg>
+              </span>
+              <span class="chen_view_count">${chenItem.chen_views}</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+      console.log('首页瀑布流数据', chen_card_items);
+
+      const chenTabs = document.querySelectorAll('.chen_tab_item');
+      chenTabs.forEach((chenTab) => {
+        chenTab.addEventListener('click', () => {
+          chenTabs.forEach((chenItem) => chenItem.classList.remove('chen_tab_active'));
+          chenTab.classList.add('chen_tab_active');
+          console.log('进入栏目', chenTab.textContent.trim());
+        });
+      });
+
+      const chenNavItems = document.querySelectorAll('.chen_nav_item');
+      chenNavItems.forEach((chenNavItem) => {
+        chenNavItem.addEventListener('click', (chenEvent) => {
+          const chenTarget = chenNavItem.getAttribute('href');
+          if (chenTarget && chenTarget !== '#') chenEvent.preventDefault();
+
+          chenNavItems.forEach((chenOtherItem) => {
+            const chenOtherIcon = chenOtherItem.querySelector('img');
+            chenOtherItem.classList.remove('chen_nav_active');
+            chenOtherIcon.src = chenOtherIcon.dataset.gray;
+          });
+          chenNavItem.classList.add('chen_nav_active');
+          chenNavItem.querySelector('img').src = chenNavItem.querySelector('img').dataset.blue;
+
+          if (chenTarget && chenTarget !== '#') {
+            window.setTimeout(() => { window.location.href = chenTarget; }, 180);
+          }
+        });
+      });
+    });
   </script>
 </body>
 </html>

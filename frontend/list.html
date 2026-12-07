@@ -1,5 +1,5 @@
 <!--
-姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -7,98 +7,91 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>图册 · 海洋图册</title>
-  <link rel="stylesheet" href="./css/chen_style.css" />
-  <link rel="stylesheet" href="./css/chen_common.css" />
+  <link rel="stylesheet" href="./css/chen_pages_style.css" />
 </head>
-<body>
-  <canvas id="chen_bg_canvas"></canvas>
+<body data-chen-page="list">
+  <div class="chen_pages_app">
+    <header class="chen_sub_head">
+      <a class="chen_sub_back" href="index.html" aria-label="返回">‹</a>
+      <div class="chen_sub_title chen_hand_font" id="chen_list_title">图册</div>
+      <a class="chen_sub_action" href="search.html" aria-label="搜索">⌕</a>
+    </header>
 
-  <div class="chen-app">
-    <div class="chen-header">
-      <h1>📖 海洋图册</h1>
-      <p id="chen_cat_label">全部海洋生物</p>
-    </div>
+    <div class="chen_chips" id="chen_list_chips"></div>
 
-    <div class="chen-tabs" id="chen_tabs"></div>
-
-    <div style="display:flex; padding: 0 16px 10px; gap:8px;">
-      <button class="chen-tab" id="chen_sort_hot" style="flex:1; text-align:center;">🔥 热门</button>
-      <button class="chen-tab" id="chen_sort_new" style="flex:1; text-align:center;">🆕 最新</button>
-    </div>
-
-    <div id="chen_list" class="chen-grid"></div>
-    <div id="chen_loadmore" class="chen-loading">加载更多...</div>
-
-    <nav class="chen-bottom-nav">
-      <a class="chen-nav-item" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
-      <a class="chen-nav-item active" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
-      <a class="chen-nav-item" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
-      <a class="chen-nav-item" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
-      <a class="chen-nav-item" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
-    </nav>
+    <main class="chen_discover_cards" id="chen_list_cards"></main>
+    <p class="chen_list_empty" id="chen_list_empty" hidden>这个分类下还没有记录，换个分类看看吧</p>
   </div>
 
-  <script src="./js/chen_main.js"></script>
-  <script src="./js/chen_common.js"></script>
+  <nav class="chen_nav_bar" aria-label="底部导航">
+    <a class="chen_nav_item" data-chen-nav="chen_nav_dynamic" href="index.html" aria-label="动态">
+      <img src="./images/chen_nav_dynamic_gray.png" data-blue="./images/chen_nav_dynamic_blue.png" data-gray="./images/chen_nav_dynamic_gray.png" alt="动态" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_near" href="nearby.html" aria-label="附近">
+      <img src="./images/chen_nav_near_gray.png" data-blue="./images/chen_nav_near_blue.png" data-gray="./images/chen_nav_near_gray.png" alt="附近" />
+    </a>
+    <a class="chen_nav_item chen_nav_camera" data-chen-nav="chen_nav_camera" href="camera.html" aria-label="拍照">
+      <img src="./images/chen_nav_camera_gray.png" data-blue="./images/chen_nav_camera_blue.png" data-gray="./images/chen_nav_camera_gray.png" alt="拍照" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_discover" href="discover.html" aria-label="发现">
+      <img src="./images/chen_nav_discover_gray.png" data-blue="./images/chen_nav_discover_blue.png" data-gray="./images/chen_nav_discover_gray.png" alt="发现" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_profile" href="profile.html" aria-label="我的">
+      <img src="./images/chen_nav_profile_gray.png" data-blue="./images/chen_nav_profile_blue.png" data-gray="./images/chen_nav_profile_gray.png" alt="我的" />
+    </a>
+  </nav>
+
+  <script src="./js/chen_card_data.js"></script>
+  <script src="./js/chen_bottom_nav.js"></script>
   <script>
-    const params = new URLSearchParams(location.search);
-    let chen_cat = params.get('cat') || '';
-    let chen_sort = 'hot';
-    let chen_page = 1;
+    document.addEventListener('DOMContentLoaded', () => {
+      const chenCat = new URLSearchParams(location.search).get('cat') || '';
+      const chenTitleParam = new URLSearchParams(location.search).get('title') || '';
+      const chenCards = document.getElementById('chen_list_cards');
+      const chenEmpty = document.getElementById('chen_list_empty');
+      const chenChips = document.getElementById('chen_list_chips');
+      const chenTitle = document.getElementById('chen_list_title');
 
-    async function chen_loadTabs() {
-      const res = await chen_fetch('/api/species/categories');
-      if (res.code !== 0) return;
-      const tabs = [{ chen_category: '', cnt: 0 }, ...res.data];
-      const tabEl = document.getElementById('chen_tabs');
-      tabEl.innerHTML = tabs.map(t => {
-        const label = t.chen_category || '全部';
-        const active = t.chen_category === chen_cat ? 'active' : '';
-        return `<button class="chen-tab ${active}" data-cat="${t.chen_category}">${label}${t.cnt ? '('+t.cnt+')' : ''}</button>`;
-      }).join('');
-      tabEl.querySelectorAll('.chen-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          chen_cat = btn.dataset.cat;
-          chen_page = 1;
-          document.getElementById('chen_cat_label').textContent = chen_cat || '全部海洋生物';
-          chen_loadList(true);
-          chen_loadTabs();
-        });
+      const chenCategories = ['全部'];
+      chen_card_items.forEach((chenItem) => {
+        if (chenCategories.indexOf(chenItem.chen_category) === -1) chenCategories.push(chenItem.chen_category);
       });
-    }
 
-    async function chen_loadList(reset = false) {
-      if (reset) chen_page = 1;
-      const el = document.getElementById('chen_list');
-      if (reset) el.innerHTML = '';
-      let url = `/api/species?page=${chen_page}&size=8`;
-      if (chen_cat) url += `&chen_category=${encodeURIComponent(chen_cat)}`;
-      const res = await chen_fetch(url);
-      if (res.code !== 0) return;
-      let arr = res.data;
-      if (chen_sort === 'hot') arr = [...arr].sort((a, b) => (b.chen_views + b.chen_favorites * 2) - (a.chen_views + a.chen_favorites * 2));
-      el.innerHTML += arr.map(chen_renderSpeciesCard).join('');
-      chen_page++;
-    }
+      chenTitle.textContent = chenTitleParam || chenCat || '图册';
 
-    document.getElementById('chen_sort_hot').addEventListener('click', () => {
-      chen_sort = 'hot';
-      document.getElementById('chen_sort_hot').classList.add('active');
-      document.getElementById('chen_sort_new').classList.remove('active');
-      chen_loadList(true);
+      chenChips.innerHTML = chenCategories.map((chenName) => {
+        const chenTarget = chenName === '全部' ? 'list.html' : 'list.html?cat=' + encodeURIComponent(chenName);
+        const chenActive = (chenName === '全部' && !chenCat) || chenName === chenCat ? ' chen_chip_active' : '';
+        return `<a class="chen_chip${chenActive}" href="${chenTarget}">${chen_escapeHtml(chenName)}</a>`;
+      }).join('');
+
+      const chenMatched = chen_card_items.filter((chenItem) => {
+        if (!chenCat) return true;
+        if (chenItem.chen_category.indexOf(chenCat) !== -1) return true;
+        if (chenItem.chen_name.indexOf(chenCat) !== -1) return true;
+        return chenItem.chen_tags.some((chenTag) => chenTag.chen_name.indexOf(chenCat) !== -1);
+      });
+
+      chenCards.innerHTML = chenMatched.map((chenItem) => `
+        <a class="chen_discover_card" href="detail.html?id=${chenItem.chen_id}">
+          <div class="chen_discover_media">
+            <img src="${chenItem.chen_image}" alt="${chen_escapeHtml(chenItem.chen_name)}" />
+          </div>
+          <div class="chen_discover_card_body">
+            <div class="chen_discover_desc">${chen_escapeHtml(chenItem.chen_name)} · ${chen_escapeHtml(chenItem.chen_category)}</div>
+            <div class="chen_discover_card_footer">
+              <img class="chen_discover_avatar" src="${chenItem.chen_avatar}" alt="" />
+              <span>${chen_escapeHtml(chenItem.chen_user)}</span>
+              <span class="chen_discover_views">◉ ${chenItem.chen_views}</span>
+              <svg class="chen_discover_comment" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" /></svg>
+            </div>
+          </div>
+        </a>
+      `).join('');
+
+      chenEmpty.hidden = chenMatched.length > 0;
+      console.log('图册分类', chenCat || '全部', '共', chenMatched.length, '条');
     });
-    document.getElementById('chen_sort_new').addEventListener('click', () => {
-      chen_sort = 'new';
-      document.getElementById('chen_sort_new').classList.add('active');
-      document.getElementById('chen_sort_hot').classList.remove('active');
-      chen_loadList(true);
-    });
-
-    document.getElementById('chen_loadmore').addEventListener('click', () => chen_loadList(false));
-
-    chen_loadTabs();
-    chen_loadList(true);
-    document.getElementById('chen_sort_hot').classList.add('active');
   </script>
 </body>
 </html>

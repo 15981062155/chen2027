@@ -1,5 +1,5 @@
 <!--
-姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -7,69 +7,107 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>搜索 · 海洋图册</title>
-  <link rel="stylesheet" href="./css/chen_style.css" />
-  <link rel="stylesheet" href="./css/chen_common.css" />
+  <link rel="stylesheet" href="./css/chen_pages_style.css" />
 </head>
-<body>
-  <canvas id="chen_bg_canvas"></canvas>
+<body data-chen-page="search">
+  <div class="chen_pages_app">
+    <header class="chen_search_head">
+      <a class="chen_sub_back" href="index.html" aria-label="返回">‹</a>
+      <form class="chen_search_box" id="chen_search_form">
+        <span class="chen_search_icon" aria-hidden="true">⌕</span>
+        <input class="chen_search_input" id="chen_search_input" type="search" placeholder="搜索物种、分类、关键词" autocomplete="off" />
+      </form>
+    </header>
 
-  <div class="chen-app">
-    <div class="chen-header">
-      <h1>🔍 搜索</h1>
-      <p>探索蓝色世界的奇妙生灵</p>
-    </div>
+    <div class="chen_search_hot" id="chen_search_hot"></div>
 
-    <div class="chen-card">
-      <div style="display:flex; gap:8px;">
-        <input class="chen-input" id="chen_keyword" placeholder="输入名称、学名、关键词..." />
-        <button class="chen-btn" id="chen_search_btn" style="width:auto; padding: 12px 24px;">搜索</button>
-      </div>
-    </div>
-
-    <div id="chen_results" class="chen-grid"></div>
-    <div id="chen_hint" class="chen-empty">
-      <div class="chen-emoji">🔎</div>
-      <p>输入关键词开始搜索<br>试试：鲸、鱼、珊瑚、海豚</p>
-    </div>
-
-    <nav class="chen-bottom-nav">
-      <a class="chen-nav-item" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
-      <a class="chen-nav-item" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
-      <a class="chen-nav-item active" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
-      <a class="chen-nav-item" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
-      <a class="chen-nav-item" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
-    </nav>
+    <main class="chen_discover_cards" id="chen_search_results"></main>
+    <p class="chen_list_empty" id="chen_search_empty" hidden>没有找到相关记录，换个关键词试试</p>
   </div>
 
-  <script src="./js/chen_main.js"></script>
-  <script src="./js/chen_common.js"></script>
+  <nav class="chen_nav_bar" aria-label="底部导航">
+    <a class="chen_nav_item" data-chen-nav="chen_nav_dynamic" href="index.html" aria-label="动态">
+      <img src="./images/chen_nav_dynamic_gray.png" data-blue="./images/chen_nav_dynamic_blue.png" data-gray="./images/chen_nav_dynamic_gray.png" alt="动态" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_near" href="nearby.html" aria-label="附近">
+      <img src="./images/chen_nav_near_gray.png" data-blue="./images/chen_nav_near_blue.png" data-gray="./images/chen_nav_near_gray.png" alt="附近" />
+    </a>
+    <a class="chen_nav_item chen_nav_camera" data-chen-nav="chen_nav_camera" href="camera.html" aria-label="拍照">
+      <img src="./images/chen_nav_camera_gray.png" data-blue="./images/chen_nav_camera_blue.png" data-gray="./images/chen_nav_camera_gray.png" alt="拍照" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_discover" href="discover.html" aria-label="发现">
+      <img src="./images/chen_nav_discover_gray.png" data-blue="./images/chen_nav_discover_blue.png" data-gray="./images/chen_nav_discover_gray.png" alt="发现" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_profile" href="profile.html" aria-label="我的">
+      <img src="./images/chen_nav_profile_gray.png" data-blue="./images/chen_nav_profile_blue.png" data-gray="./images/chen_nav_profile_gray.png" alt="我的" />
+    </a>
+  </nav>
+
+  <script src="./js/chen_card_data.js"></script>
+  <script src="./js/chen_bottom_nav.js"></script>
   <script>
-    let chen_timer = null;
-    const input = document.getElementById('chen_keyword');
-    const btn = document.getElementById('chen_search_btn');
-    const results = document.getElementById('chen_results');
-    const hint = document.getElementById('chen_hint');
+    document.addEventListener('DOMContentLoaded', () => {
+      const chenInput = document.getElementById('chen_search_input');
+      const chenForm = document.getElementById('chen_search_form');
+      const chenResults = document.getElementById('chen_search_results');
+      const chenEmpty = document.getElementById('chen_search_empty');
+      const chenHot = document.getElementById('chen_search_hot');
+      const chenHotWords = ['海水鱼', '淡水鱼', '甲壳类', '软体类', '海鲇', '文蛤', '东方鲀', '珊瑚'];
 
-    async function chen_doSearch() {
-      const kw = input.value.trim();
-      if (!kw) { results.innerHTML = ''; hint.style.display = ''; hint.querySelector('p').innerHTML = '输入关键词开始搜索<br>试试：鲸、鱼、珊瑚、海豚'; return; }
-      hint.style.display = 'none';
-      results.innerHTML = '<div class="chen-loading">搜索中...</div>';
-      const res = await chen_fetch('/api/species/search?chen_keyword=' + encodeURIComponent(kw));
-      console.log('[search]', res);
-      if (res.code !== 0 || res.data.length === 0) {
-        results.innerHTML = '<div class="chen-empty" style="grid-column: 1/-1;"><div class="chen-emoji">🌊</div><p>未找到与 "<b>'+kw+'</b>" 相关的海洋生物</p></div>';
-        return;
-      }
-      results.innerHTML = res.data.map(chen_renderSpeciesCard).join('');
-    }
+      chenHot.innerHTML = chenHotWords.map((chenWord) => `
+        <button class="chen_search_hot_item" type="button" data-chen-word="${chenWord}">${chenWord}</button>
+      `).join('');
 
-    btn.addEventListener('click', chen_doSearch);
-    input.addEventListener('input', () => {
-      clearTimeout(chen_timer);
-      chen_timer = setTimeout(chen_doSearch, 400);
+      const chenRenderResult = (chenKeyword) => {
+        const chenKey = chenKeyword.trim().toLowerCase();
+        const chenMatched = chen_card_items.filter((chenItem) => {
+          if (!chenKey) return true;
+          if (chenItem.chen_name.toLowerCase().indexOf(chenKey) !== -1) return true;
+          if (chenItem.chen_latin.toLowerCase().indexOf(chenKey) !== -1) return true;
+          if (chenItem.chen_category.indexOf(chenKey) !== -1) return true;
+          return chenItem.chen_tags.some((chenTag) => chenTag.chen_name.indexOf(chenKey) !== -1);
+        });
+
+        chenResults.innerHTML = chenMatched.map((chenItem) => `
+          <a class="chen_discover_card" href="detail.html?id=${chenItem.chen_id}">
+            <div class="chen_discover_media">
+              <img src="${chenItem.chen_image}" alt="${chen_escapeHtml(chenItem.chen_name)}" />
+            </div>
+            <div class="chen_discover_card_body">
+              <div class="chen_discover_desc">${chen_escapeHtml(chenItem.chen_name)} · ${chen_escapeHtml(chenItem.chen_category)}</div>
+              <div class="chen_discover_card_footer">
+                <img class="chen_discover_avatar" src="${chenItem.chen_avatar}" alt="" />
+                <span>${chen_escapeHtml(chenItem.chen_user)}</span>
+                <span class="chen_discover_views">◉ ${chenItem.chen_views}</span>
+                <svg class="chen_discover_comment" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" /></svg>
+              </div>
+            </div>
+          </a>
+        `).join('');
+
+        chenEmpty.hidden = chenMatched.length > 0;
+        console.log('搜索关键词', chenKeyword || '全部', '结果', chenMatched.length, '条');
+      };
+
+      chenInput.addEventListener('input', () => chenRenderResult(chenInput.value));
+
+      chenForm.addEventListener('submit', (chenEvent) => {
+        chenEvent.preventDefault();
+        chenRenderResult(chenInput.value);
+      });
+
+      chenHot.addEventListener('click', (chenEvent) => {
+        const chenButton = chenEvent.target.closest('.chen_search_hot_item');
+        if (!chenButton) return;
+        chenInput.value = chenButton.dataset.chenWord;
+        chenRenderResult(chenInput.value);
+      });
+
+      const chenDefaultWord = new URLSearchParams(location.search).get('q') || '';
+      chenInput.value = chenDefaultWord;
+      chenRenderResult(chenDefaultWord);
+      chenInput.focus();
     });
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') chen_doSearch(); });
   </script>
 </body>
 </html>

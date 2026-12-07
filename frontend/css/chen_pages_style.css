@@ -1,0 +1,1051 @@
+/* 姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：Tencent Hunyuan Hy */
+
+body {
+  background: #fff;
+}
+
+.chen_pages_app {
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 94px;
+  background: #fff;
+}
+
+.chen_pages_status {
+  display: block;
+  width: 100%;
+  height: 55px;
+  object-fit: cover;
+}
+
+.chen_pages_content {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.chen_full_screen {
+  width: 100%;
+  max-width: none;
+}
+
+.chen_hand_font {
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+}
+
+/* ---------- 通用底部导航 ---------- */
+.chen_nav_bar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  height: 94px;
+  padding-bottom: 10px;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, .05);
+}
+
+.chen_nav_bar::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 120px;
+  height: 4px;
+  border-radius: 3px;
+  background: #bfc1c4;
+  transform: translateX(-50%);
+}
+
+.chen_nav_item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.chen_nav_item img {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+  transition: transform .15s;
+}
+
+.chen_nav_item:active img {
+  transform: scale(.92);
+}
+
+.chen_nav_camera img {
+  width: 88px;
+  height: 88px;
+  margin-top: -8px;
+}
+
+/* ---------- 附近 ---------- */
+.chen_nearby_head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 92px;
+  padding: 0 34px 24px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .92), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.chen_nearby_head a {
+  pointer-events: auto;
+}
+
+.chen_nearby_search {
+  color: #222;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.chen_nearby_tabs {
+  display: flex;
+  gap: 42px;
+}
+
+.chen_nearby_tab {
+  position: relative;
+  padding-bottom: 10px;
+  color: #999;
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.chen_nearby_tab_active {
+  color: #17b9d0;
+  border-bottom: 2px solid #17b9d0;
+}
+
+.chen_nearby_trophy_link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chen_nearby_trophy {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.chen_nearby_map_wrap {
+  position: relative;
+  height: calc(100vh - 94px);
+  overflow: hidden;
+  background: #f4f3ef;
+  touch-action: none;
+  cursor: grab;
+}
+
+.chen_nearby_map_wrap:active {
+  cursor: grabbing;
+}
+
+.chen_map_canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+
+.chen_map_markers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- 拍照 ---------- */
+.chen_camera_page {
+  position: relative;
+  height: 100vh;
+  background: #fff;
+}
+
+.chen_camera_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+  padding: 22px 28px 0;
+}
+
+.chen_camera_head_right {
+  display: flex;
+  gap: 20px;
+}
+
+.chen_camera_head_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: #17b9d0;
+}
+
+.chen_camera_head_icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.chen_camera_import {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: #1a2b4a;
+  font-size: 24px;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.chen_camera_import:active {
+  color: #17b9d0;
+}
+
+/* ---------- 发现 ---------- */
+.chen_discover_head {
+  display: flex;
+  justify-content: center;
+  gap: 76px;
+  height: 70px;
+  padding-top: 14px;
+}
+
+.chen_discover_tab {
+  position: relative;
+  color: #999;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.chen_discover_tab_active {
+  color: #17b9d0;
+}
+
+.chen_discover_tab_active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 20px;
+  height: 2px;
+  background: #17b9d0;
+  transform: translateX(-50%);
+}
+
+.chen_discover_search_row {
+  display: flex;
+  gap: 12px;
+  padding: 14px 24px 12px;
+}
+
+.chen_discover_search {
+  flex: 1;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid #bbb;
+  border-radius: 22px;
+  color: #999;
+  font-size: 15px;
+  line-height: 44px;
+}
+
+.chen_discover_add {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #17b9d0;
+  border-radius: 50%;
+  color: #17b9d0;
+  font-size: 28px;
+  text-decoration: none;
+}
+
+/* 分类图标：5 列均分整屏，图标固定尺寸居中，间距像动态页一样拉开 */
+.chen_discover_categories {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  row-gap: 14px;
+  padding: 6px 0 30px;
+}
+
+.chen_discover_category {
+  display: block;
+  justify-self: center;
+  width: clamp(56px, 9vw, 100px);
+  aspect-ratio: 99 / 102.5;
+  background-image: url(../images/chen_discover_categories.jpg);
+  background-repeat: no-repeat;
+  background-size: 500% 200%;
+}
+
+.chen_dcat_1 { background-position: 0% 0%; }
+.chen_dcat_2 { background-position: 25% 0%; }
+.chen_dcat_3 { background-position: 50% 0%; }
+.chen_dcat_4 { background-position: 75% 0%; }
+.chen_dcat_5 { background-position: 100% 0%; }
+.chen_dcat_6 { background-position: 0% 100%; }
+.chen_dcat_7 { background-position: 25% 100%; }
+.chen_dcat_8 { background-position: 50% 100%; }
+.chen_dcat_9 { background-position: 75% 100%; }
+.chen_dcat_10 { background-position: 100% 100%; }
+
+.chen_discover_cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  padding: 4px 24px 120px;
+}
+
+.chen_discover_card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+  text-decoration: none;
+}
+
+.chen_discover_media img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.chen_discover_card_short .chen_discover_media img,
+.chen_discover_card_tall .chen_discover_media img {
+  height: 150px;
+}
+
+.chen_discover_card_body {
+  flex: 1;
+  padding: 10px 12px;
+  background: #f6f6f8;
+}
+
+.chen_discover_desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+}
+
+.chen_discover_card_footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: #888;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 12px;
+}
+
+.chen_discover_card .chen_discover_avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chen_discover_views {
+  margin-left: auto;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+}
+
+.chen_discover_comment {
+  width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  fill: none;
+  stroke: #999;
+  stroke-width: 1.6;
+}
+
+.chen_discover_badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffd24f;
+}
+
+.chen_discover_card_plus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-family: Arial, sans-serif;
+  font-size: 30px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+
+.chen_discover_media {
+  position: relative;
+}
+
+/* ---------- 我的 ---------- */
+.chen_profile_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding: 0 26px;
+}
+
+.chen_profile_head_icon {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #17b9d0;
+}
+
+.chen_profile_head_icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chen_profile_head_icon_link {
+  display: flex;
+  align-items: center;
+}
+
+.chen_profile_title {
+  color: #333;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 22px;
+}
+
+.chen_profile_user {
+  padding: 8px 20px 18px;
+}
+
+.chen_profile_avatar {
+  width: 112px;
+  height: 116px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chen_profile_name_row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chen_profile_name {
+  color: #333;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 22px;
+}
+
+.chen_profile_level {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #222;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+}
+
+.chen_profile_location {
+  margin-top: 8px;
+  color: #999;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 15px;
+}
+
+.chen_profile_tags {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.chen_profile_tag {
+  padding: 5px 14px;
+  border: 1px solid #17b9d0;
+  border-radius: 16px;
+  color: #17b9d0;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 13px;
+}
+
+.chen_profile_bio {
+  margin-top: 18px;
+  color: #555;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 16px;
+}
+
+.chen_profile_stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 22px;
+  text-align: center;
+}
+
+.chen_profile_stat b {
+  display: block;
+  color: #555;
+  font-size: 18px;
+}
+
+.chen_profile_stat span {
+  color: #555;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 15px;
+}
+
+.chen_profile_card {
+  margin: 12px 18px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chen_profile_card_title {
+  padding: 14px;
+  background: #17b9d0;
+  color: #fff;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 17px;
+}
+
+.chen_profile_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 18px 0;
+}
+
+.chen_profile_grid_item {
+  text-align: center;
+  color: #555;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.chen_profile_grid_icon {
+  display: block;
+  margin-bottom: 8px;
+  color: #17b9d0;
+  font-family: Arial, sans-serif;
+  font-size: 26px;
+}
+
+.chen_profile_menu_icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 8px;
+  fill: none;
+  stroke: #17b9d0;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chen_profile_trade_icon {
+  display: block;
+  margin-bottom: 8px;
+  color: #222;
+  font-family: Arial, sans-serif;
+  font-size: 26px;
+}
+
+.chen_profile_menu {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 18px 0;
+}
+
+.chen_profile_section_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 8px;
+}
+
+.chen_profile_section_title {
+  color: #17b9d0;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 17px;
+}
+
+.chen_profile_search {
+  width: 150px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #17b9d0;
+  border-radius: 18px;
+  color: #999;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 12px;
+  line-height: 34px;
+}
+
+.chen_profile_tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 8px 16px 20px;
+}
+
+.chen_profile_tab {
+  text-align: center;
+  color: #999;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 15px;
+}
+
+.chen_profile_tab_active {
+  color: #17b9d0;
+  border-bottom: 2px solid #17b9d0;
+}
+
+@media (max-width: 1200px) {
+  .chen_discover_cards { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .chen_discover_cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .chen_discover_cards { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 110px; }
+  .chen_discover_media img { height: 136px; }
+  .chen_discover_card_short .chen_discover_media img,
+  .chen_discover_card_tall .chen_discover_media img { height: 136px; }
+}
+
+@media (max-width: 600px) {
+  .chen_nav_item img { width: 66px; height: 66px; }
+  .chen_nav_camera img { width: 80px; height: 80px; }
+  .chen_discover_head { gap: 48px; }
+  .chen_profile_head { padding: 0 18px; }
+  .chen_identify_upload { height: 180px; }
+}
+
+/* ---------- 通用子页头部（图册 / 识图等） ---------- */
+.chen_sub_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 66px;
+  padding: 14px 18px 0;
+}
+
+.chen_sub_back,
+.chen_sub_action {
+  display: flex;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f4f5f7;
+  color: #333;
+  font-size: 22px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.chen_sub_action {
+  font-size: 18px;
+}
+
+.chen_sub_title {
+  flex: 1;
+  text-align: center;
+  color: #222;
+  font-size: 20px;
+}
+
+/* ---------- 分类胶囊 ---------- */
+.chen_chips {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px 18px 14px;
+  scrollbar-width: none;
+}
+
+.chen_chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chen_chip {
+  flex: 0 0 auto;
+  padding: 7px 16px;
+  border-radius: 17px;
+  background: #f2f3f5;
+  color: #555;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chen_chip_active {
+  background: #17b9d0;
+  color: #fff;
+}
+
+.chen_list_empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+}
+
+/* ---------- 搜索页 ---------- */
+.chen_search_head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px 6px;
+}
+
+.chen_search_box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid #ddd;
+  border-radius: 21px;
+  background: #f7f8fa;
+}
+
+.chen_search_icon {
+  color: #999;
+  font-size: 16px;
+}
+
+.chen_search_input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #333;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 15px;
+}
+
+.chen_search_input::placeholder {
+  color: #aaa;
+}
+
+.chen_search_hot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 4px 18px 14px;
+}
+
+.chen_search_hot_item {
+  padding: 7px 16px;
+  border: none;
+  border-radius: 16px;
+  background: #f2f3f5;
+  color: #555;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chen_search_hot_item:active {
+  background: #e8eaee;
+}
+
+/* ---------- AI 识图页 ---------- */
+.chen_identify_upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 220px;
+  margin: 6px 18px 0;
+  overflow: hidden;
+  border: 2px dashed #d9dde3;
+  border-radius: 16px;
+  background: #fafbfc;
+  cursor: pointer;
+}
+
+.chen_identify_preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chen_identify_placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  color: #999;
+  font-size: 13px;
+  text-align: center;
+}
+
+.chen_identify_placeholder strong {
+  color: #444;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 17px;
+}
+
+.chen_identify_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #eef1f4;
+  color: #8a94a6;
+  font-size: 24px;
+}
+
+.chen_identify_actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px 0;
+}
+
+.chen_identify_btn {
+  flex: 1;
+  height: 46px;
+  border: none;
+  border-radius: 23px;
+  background: #17b9d0;
+  color: #fff;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.chen_identify_link {
+  color: #17b9d0;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.chen_identify_result,
+.chen_identify_tips {
+  margin: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f7f9fa;
+}
+
+.chen_identify_result h3,
+.chen_identify_tips h3 {
+  margin-bottom: 12px;
+  color: #333;
+  font-size: 16px;
+}
+
+.chen_identify_empty {
+  color: #999;
+  font-size: 14px;
+}
+
+.chen_identify_match {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .06);
+  text-decoration: none;
+}
+
+.chen_identify_match img {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.chen_identify_match_meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.chen_identify_match_meta strong {
+  color: #222;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 16px;
+}
+
+.chen_identify_match_meta em {
+  color: #999;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.chen_identify_match_meta span {
+  color: #17b9d0;
+  font-size: 12px;
+}
+
+.chen_identify_arrow {
+  color: #bbb;
+  font-size: 22px;
+}
+
+.chen_identify_tips {
+  color: #666;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* 发现页 · 企业分类 */
+.chen_company_tag {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #e9f8fb;
+  color: #17b9d0;
+  font-size: 11px;
+}
+
+.chen_company_city {
+  flex: 1;
+  overflow: hidden;
+  color: #999;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chen_company_detail {
+  display: block;
+  padding: 16px 16px 40px;
+}
+
+.chen_company_back {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #17b9d0;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.chen_company_cover {
+  display: block;
+  width: 100%;
+  max-height: 230px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.chen_company_name {
+  margin: 14px 0 6px;
+  color: #222;
+  font-family: "KaiTi", "STKaiti", "楷体", serif;
+  font-size: 21px;
+}
+
+.chen_company_meta {
+  color: #888;
+  font-size: 13px;
+}
+
+.chen_company_section {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid #eef0f2;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.chen_company_section h3 {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f2f4f5;
+  color: #222;
+  font-size: 15px;
+}
+
+.chen_company_section p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.chen_company_products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chen_company_products span {
+  padding: 4px 12px;
+  border: 1px solid #bfeaf2;
+  border-radius: 14px;
+  color: #17b9d0;
+  font-size: 12px;
+}
+
+.chen_company_stats {
+  margin-top: 16px;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+}

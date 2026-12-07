@@ -1,0 +1,422 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>我的收藏 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_pages_style.css" />
+  <style>
+    .chen_mine_users {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+      padding: 6px 16px 20px;
+    }
+    .chen_mine_user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid #eef0f2;
+      border-radius: 16px;
+      background: #fff;
+    }
+    .chen_mine_user img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .chen_mine_user b { display: block; color: #333; font-size: 14px; }
+    .chen_mine_user span { color: #999; font-size: 12px; }
+    .chen_mine_settings {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+      width: 100%;
+      padding: 8px clamp(16px, 2vw, 40px) 24px;
+    }
+    .chen_mine_setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0;
+      padding: 16px 18px;
+      border: 1px solid #eef0f2;
+      border-radius: 14px;
+      background: #fff;
+      color: #333;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .chen_mine_setting span { color: #bbb; }
+    .chen_mine_empty {
+      padding: 60px 20px;
+      color: #999;
+      font-size: 14px;
+      text-align: center;
+    }
+    .chen_mine_count {
+      margin: 0;
+      padding: 2px 20px 4px;
+      color: #999;
+      font-size: 12px;
+    }
+    /* 文章列表 */
+    .chen_mine_articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 12px;
+      width: 100%;
+      padding: 8px clamp(16px, 2vw, 40px) 24px;
+    }
+    .chen_mine_article {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 0;
+      padding: 14px;
+      border: 1px solid #eef0f2;
+      border-radius: 14px;
+      background: #fff;
+      color: inherit;
+      text-decoration: none;
+    }
+    .chen_mine_article img { width: 96px; height: 74px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .chen_mine_article h3 { margin: 0 0 6px; color: #333; font-size: 15px; font-weight: 600; }
+    .chen_mine_article p { margin: 0 0 6px; color: #888; font-size: 12px; line-height: 1.5; }
+    .chen_mine_article span { color: #aaa; font-size: 11px; }
+    /* 商品卡片 */
+    .chen_mine_products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      padding: 4px 16px 20px;
+    }
+    .chen_mine_product {
+      overflow: hidden;
+      border: 1px solid #eef0f2;
+      border-radius: 16px;
+      background: #fff;
+      color: inherit;
+      text-decoration: none;
+    }
+    .chen_mine_product img { display: block; width: 100%; height: 140px; object-fit: cover; background: #f5f6f8; }
+    .chen_mine_product .body { padding: 10px 12px 12px; }
+    .chen_mine_product .title { height: 36px; overflow: hidden; color: #333; font-size: 13px; line-height: 1.4; }
+    .chen_mine_product .price { margin-top: 6px; color: #17b9d0; font-size: 16px; font-weight: 700; }
+    .chen_mine_product .seller { margin-top: 2px; color: #999; font-size: 11px; }
+    /* 订单 */
+    .chen_mine_orders {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 12px;
+      width: 100%;
+      padding: 8px clamp(16px, 2vw, 40px) 24px;
+    }
+    .chen_mine_order {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 0;
+      padding: 14px 16px;
+      border: 1px solid #eef0f2;
+      border-radius: 14px;
+      background: #fff;
+      color: inherit;
+      text-decoration: none;
+    }
+    .chen_mine_order img { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .chen_mine_order .info { flex: 1; }
+    .chen_mine_order b { display: block; color: #333; font-size: 14px; }
+    .chen_mine_order .info span { color: #999; font-size: 12px; }
+    .chen_mine_order .price { color: #17b9d0; font-size: 15px; font-weight: 700; }
+    .chen_mine_order .state { padding: 4px 10px; border-radius: 999px; background: #e9f8fb; color: #17b9d0; font-size: 12px; }
+    /* 贡献 */
+    .chen_mine_contrib {
+      width: 100%;
+      padding: 8px clamp(16px, 2vw, 40px) 24px;
+    }
+    .chen_contrib_hero {
+      margin-bottom: 12px;
+      padding: 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #17b9d0, #46d2e4);
+      color: #fff;
+      font-family: "KaiTi", "STKaiti", "楷体", serif;
+      font-size: 17px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .chen_contrib_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .chen_contrib_cell { padding: 16px; border: 1px solid #eef0f2; border-radius: 14px; background: #fff; text-align: center; }
+    .chen_contrib_cell b { display: block; color: #17b9d0; font-size: 22px; }
+    .chen_contrib_cell span { color: #999; font-size: 12px; }
+    .chen_contrib_title { margin: 0 0 10px; color: #333; font-size: 14px; }
+    .chen_contrib_row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 12px 14px;
+      border: 1px solid #eef0f2;
+      border-radius: 12px;
+      background: #fff;
+      color: #444;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .chen_contrib_row span { color: #999; font-size: 12px; }
+  </style>
+</head>
+<body data-chen-page="profile">
+  <div class="chen_pages_app">
+    <header class="chen_sub_head">
+      <a class="chen_sub_back" href="profile.html" aria-label="返回">‹</a>
+      <div class="chen_sub_title chen_hand_font" id="chen_mine_title">我的收藏</div>
+      <a class="chen_sub_action" href="search.html" aria-label="搜索">⌕</a>
+    </header>
+
+    <div class="chen_chips" id="chen_mine_chips"></div>
+    <p class="chen_mine_count" id="chen_mine_count"></p>
+    <main id="chen_mine_body"></main>
+  </div>
+
+  <nav class="chen_nav_bar" aria-label="底部导航">
+    <a class="chen_nav_item" data-chen-nav="chen_nav_dynamic" href="index.html" aria-label="动态">
+      <img src="./images/chen_nav_dynamic_gray.png" data-blue="./images/chen_nav_dynamic_blue.png" data-gray="./images/chen_nav_dynamic_gray.png" alt="动态" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_near" href="nearby.html" aria-label="附近">
+      <img src="./images/chen_nav_near_gray.png" data-blue="./images/chen_nav_near_blue.png" data-gray="./images/chen_nav_near_gray.png" alt="附近" />
+    </a>
+    <a class="chen_nav_item chen_nav_camera" data-chen-nav="chen_nav_camera" href="camera.html" aria-label="拍照">
+      <img src="./images/chen_nav_camera_gray.png" data-blue="./images/chen_nav_camera_blue.png" data-gray="./images/chen_nav_camera_gray.png" alt="拍照" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_discover" href="discover.html" aria-label="发现">
+      <img src="./images/chen_nav_discover_gray.png" data-blue="./images/chen_nav_discover_blue.png" data-gray="./images/chen_nav_discover_gray.png" alt="发现" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_profile" href="profile.html" aria-label="我的">
+      <img src="./images/chen_nav_profile_gray.png" data-blue="./images/chen_nav_profile_blue.png" data-gray="./images/chen_nav_profile_gray.png" alt="我的" />
+    </a>
+  </nav>
+
+  <script src="./js/chen_card_data.js"></script>
+  <script src="./js/chen_company_data.js"></script>
+  <script src="./js/chen_bottom_nav.js"></script>
+  <script>
+    const chen_tabs = [
+      { key: 'fav', title: '我的收藏', kind: 'species' },
+      { key: 'contrib', title: '我的贡献', kind: 'contrib' },
+      { key: 'draft', title: '我的草稿', kind: 'species' },
+      { key: 'article', title: '我的文章', kind: 'article' },
+      { key: 'product', title: '我的商品', kind: 'product' },
+      { key: 'publish', title: '我发布的', kind: 'species' },
+      { key: 'obs', title: '我的观察', kind: 'species' },
+      { key: 'identify', title: '我的鉴定', kind: 'species' },
+      { key: 'sold', title: '我卖出的', kind: 'order' },
+      { key: 'bought', title: '我买到的', kind: 'order' },
+      { key: 'follow', title: '我的关注', kind: 'users' },
+      { key: 'fans', title: '我的粉丝', kind: 'users' },
+      { key: 'settings', title: '设置', kind: 'settings' },
+    ];
+
+    const chen_speciesRule = {
+      fav: (arr) => arr.filter((_, i) => i % 3 === 0),
+      contrib: (arr) => arr.filter((_, i) => i % 4 === 1),
+      draft: (arr) => arr.filter((_, i) => i % 5 === 2).slice(0, 8),
+      article: (arr) => arr.filter((_, i) => i % 4 === 0),
+      publish: (arr) => arr.filter((_, i) => i % 2 === 0),
+      obs: (arr) => arr.filter((_, i) => i % 3 === 1),
+      identify: (arr) => arr.filter((_, i) => i % 3 === 2),
+    };
+
+    const chen_companyRule = {
+      product: (arr) => arr.filter((_, i) => i % 4 === 0),
+      sold: (arr) => arr.filter((_, i) => i % 5 === 1),
+      bought: (arr) => arr.filter((_, i) => i % 6 === 2),
+    };
+
+    const chen_users = [
+      { chen_name: '陈御虎Ken...', chen_avatar: './images/chen_card_avatar_orange.jpg', chen_desc: '海水鱼 · 12 条观察' },
+      { chen_name: 'rin', chen_avatar: './images/chen_target_avatar.jpg', chen_desc: '鲀类 · 8 条观察' },
+      { chen_name: 'shhiyeeway', chen_avatar: './images/chen_card_avatar_green.jpg', chen_desc: '溪流鱼 · 21 条观察' },
+      { chen_name: 'KanYu62428', chen_avatar: './images/chen_card_avatar_green.jpg', chen_desc: '近岸渔获 · 17 条观察' },
+      { chen_name: '渴望盛夏...', chen_avatar: './images/chen_card_avatar_green.jpg', chen_desc: '贝类与甲壳 · 9 条观察' },
+      { chen_name: 'cheng T7', chen_avatar: './images/chen_target_avatar.jpg', chen_desc: '淡水鱼 · 6 条观察' },
+      { chen_name: '老渔翁', chen_avatar: './images/chen_card_avatar_green.jpg', chen_desc: '近海垂钓 · 34 条观察' },
+      { chen_name: '海风', chen_avatar: './images/chen_card_avatar_orange.jpg', chen_desc: '潮间带 · 19 条观察' },
+      { chen_name: '鱼跃此时海', chen_avatar: './images/chen_card_avatar_green.jpg', chen_desc: '珊瑚礁 · 11 条观察' },
+      { chen_name: '深海鱼蛋', chen_avatar: './images/chen_target_avatar.jpg', chen_desc: '潜水记录 · 7 条观察' },
+    ];
+
+    const chen_key = new URLSearchParams(location.search).get('tab') || 'fav';
+    const chen_tab = chen_tabs.find((t) => t.key === chen_key) || chen_tabs[0];
+    const chen_body = document.getElementById('chen_mine_body');
+    const chen_title = document.getElementById('chen_mine_title');
+
+    chen_title.textContent = chen_tab.title;
+    document.title = chen_tab.title + ' · 海洋图册';
+
+    document.getElementById('chen_mine_chips').innerHTML = chen_tabs.map((t) => {
+      const active = t.key === chen_tab.key ? ' chen_chip_active' : '';
+      return `<a class="chen_chip${active}" href="profile_detail.html?tab=${t.key}">${t.title}</a>`;
+    }).join('');
+
+    function chen_speciesCard(item) {
+      return `
+        <a class="chen_discover_card" href="detail.html?id=${item.chen_id}">
+          <div class="chen_discover_media">
+            <img src="${item.chen_image}" alt="${chen_escapeHtml(item.chen_name)}" />
+          </div>
+          <div class="chen_discover_card_body">
+            <div class="chen_discover_desc">${chen_escapeHtml(item.chen_name)} · ${chen_escapeHtml(item.chen_category)}</div>
+            <div class="chen_discover_card_footer">
+              <img class="chen_discover_avatar" src="${item.chen_avatar}" alt="" />
+              <span>${chen_escapeHtml(item.chen_user)}</span>
+              <span class="chen_discover_views">◉ ${item.chen_views}</span>
+              <svg class="chen_discover_comment" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z" /></svg>
+            </div>
+          </div>
+        </a>`;
+    }
+
+    function chen_companyCard(item) {
+      const link = 'discover.html?id=' + item.chen_id + '&cat=' + encodeURIComponent(item.chen_category);
+      return `
+        <a class="chen_discover_card" href="${link}">
+          <div class="chen_discover_media">
+            <img src="${item.chen_image}" alt="${chen_escapeHtml(item.chen_name)}" />
+          </div>
+          <div class="chen_discover_card_body">
+            <div class="chen_discover_desc">${chen_escapeHtml(item.chen_name)}</div>
+            <div class="chen_discover_card_footer">
+              <span class="chen_company_tag">${chen_escapeHtml(item.chen_category)}</span>
+              <span class="chen_company_city">${chen_escapeHtml(item.chen_city)}</span>
+              <span class="chen_discover_views">◉ ${item.chen_views}</span>
+            </div>
+          </div>
+        </a>`;
+    }
+
+    function chen_buildOrders(key) {
+      const list = key === 'sold'
+        ? chen_company_items.filter((_, i) => i % 5 === 1)
+        : chen_company_items.filter((_, i) => i % 6 === 2);
+      return list.map((c, i) => ({
+        img: c.chen_image,
+        name: c.chen_name + ' · ' + ((c.chen_products && c.chen_products[0]) || '水产'),
+        price: 59 + i * 23,
+        code: 'C' + (20261200 + i * 7),
+        state: key === 'sold' ? '已卖出' : '已买到',
+        date: '2026-12-0' + ((i % 8) + 1),
+        href: 'discover.html?id=' + c.chen_id + '&cat=' + encodeURIComponent(c.chen_category),
+      }));
+    }
+
+    function chen_buildArticles() {
+      return chen_card_items.filter((_, i) => i % 3 === 0).slice(0, 10).map((s, i) => ({
+        img: s.chen_image,
+        title: s.chen_name + '：' + s.chen_category + '里的观察笔记',
+        excerpt: (s.chen_intro || '').slice(0, 46) + '…',
+        meta: s.chen_user + ' · 12-0' + ((i % 8) + 1) + ' · ' + s.chen_views + ' 次浏览',
+        href: 'detail.html?id=' + s.chen_id,
+      }));
+    }
+
+    function chen_buildProducts() {
+      return chen_company_items.filter((_, i) => i % 4 === 0).map((c, i) => ({
+        img: c.chen_image,
+        title: ((c.chen_products && c.chen_products[0]) || '水产好物') + ' · ' + (c.chen_city || ''),
+        price: 39 + i * 17,
+        seller: c.chen_name,
+        href: 'discover.html?id=' + c.chen_id + '&cat=' + encodeURIComponent(c.chen_category),
+      }));
+    }
+
+    function chen_render() {
+      const chen_count = document.getElementById('chen_mine_count');
+      if (chen_tab.kind === 'species') {
+        const list = chen_speciesRule[chen_tab.key](chen_card_items);
+        chen_count.textContent = `共 ${list.length} 条记录`;
+        chen_body.className = 'chen_discover_cards';
+        chen_body.innerHTML = list.map(chen_speciesCard).join('') || '<p class="chen_mine_empty">这里还没有内容</p>';
+        console.log('[我的]', chen_tab.title, '物种', list.length, '条');
+      } else if (chen_tab.kind === 'order') {
+        const list = chen_buildOrders(chen_tab.key);
+        chen_count.textContent = `共 ${list.length} 笔订单`;
+        chen_body.className = '';
+        chen_body.innerHTML = `<div class="chen_mine_orders">${list.map((o) => `
+          <a class="chen_mine_order" href="${o.href}">
+            <img src="${o.img}" alt="" />
+            <div class="info"><b>${chen_escapeHtml(o.name)}</b><span>${o.date} · 订单号 ${o.code}</span></div>
+            <div class="price">¥${o.price}</div>
+            <div class="state">${o.state}</div>
+          </a>`).join('')}</div>`;
+        console.log('[我的]', chen_tab.title, '订单', list.length, '笔');
+      } else if (chen_tab.kind === 'article') {
+        const list = chen_buildArticles();
+        chen_count.textContent = `共 ${list.length} 篇文章`;
+        chen_body.className = '';
+        chen_body.innerHTML = `<div class="chen_mine_articles">${list.map((a) => `
+          <a class="chen_mine_article" href="${a.href}">
+            <img src="${a.img}" alt="" />
+            <div><h3>${chen_escapeHtml(a.title)}</h3><p>${chen_escapeHtml(a.excerpt)}</p><span>${chen_escapeHtml(a.meta)}</span></div>
+          </a>`).join('')}</div>`;
+        console.log('[我的]', chen_tab.title, '文章', list.length, '篇');
+      } else if (chen_tab.kind === 'product') {
+        const list = chen_buildProducts();
+        chen_count.textContent = `共 ${list.length} 件商品`;
+        chen_body.className = '';
+        chen_body.innerHTML = `<div class="chen_mine_products">${list.map((p) => `
+          <a class="chen_mine_product" href="${p.href}">
+            <img src="${p.img}" alt="" />
+            <div class="body"><div class="title">${chen_escapeHtml(p.title)}</div><div class="price">¥${p.price}</div><div class="seller">${chen_escapeHtml(p.seller)}</div></div>
+          </a>`).join('')}</div>`;
+        console.log('[我的]', chen_tab.title, '商品', list.length, '件');
+      } else if (chen_tab.kind === 'contrib') {
+        const recent = chen_card_items.filter((_, i) => i % 3 === 1).slice(0, 5);
+        chen_count.textContent = '';
+        chen_body.className = '';
+        chen_body.innerHTML = `
+          <div class="chen_mine_contrib">
+            <div class="chen_contrib_hero">累计贡献 42 条 · 超越 92% 的海洋图册用户</div>
+            <div class="chen_contrib_grid">
+              <div class="chen_contrib_cell"><b>18</b><span>收录物种</span></div>
+              <div class="chen_contrib_cell"><b>12</b><span>参与鉴定</span></div>
+              <div class="chen_contrib_cell"><b>37</b><span>获得收藏</span></div>
+              <div class="chen_contrib_cell"><b>1204</b><span>被浏览量</span></div>
+            </div>
+            <h3 class="chen_contrib_title">最近贡献</h3>
+            ${recent.map((s) => `<a class="chen_contrib_row" href="detail.html?id=${s.chen_id}">${chen_escapeHtml(s.chen_name)} · ${chen_escapeHtml(s.chen_category)}<span>已收录</span></a>`).join('')}
+          </div>`;
+        console.log('[我的]', chen_tab.title, '贡献页');
+      } else if (chen_tab.kind === 'users') {
+        chen_count.textContent = `共 ${chen_users.length} 人`;
+        chen_body.className = '';
+        chen_body.innerHTML = `<div class="chen_mine_users">${chen_users.map((u) => `
+          <div class="chen_mine_user">
+            <img src="${u.chen_avatar}" alt="" />
+            <div><b>${chen_escapeHtml(u.chen_name)}</b><span>${chen_escapeHtml(u.chen_desc)}</span></div>
+          </div>`).join('')}</div>`;
+        console.log('[我的]', chen_tab.title, chen_users.length, '人');
+      } else {
+        chen_count.textContent = '';
+        chen_body.className = '';
+        chen_body.innerHTML = `
+          <div class="chen_mine_settings">
+            <a class="chen_mine_setting" href="profile.html">个人资料 <span>›</span></a>
+            <a class="chen_mine_setting" href="profile_detail.html?tab=fav">我的收藏 <span>›</span></a>
+            <a class="chen_mine_setting" href="profile_detail.html?tab=bought">我的订单 <span>›</span></a>
+            <a class="chen_mine_setting" href="admin.html">后台管理 <span>›</span></a>
+            <a class="chen_mine_setting" href="login.html">退出登录 <span>›</span></a>
+          </div>`;
+      }
+    }
+
+    chen_render();
+  </script>
+</body>
+</html>

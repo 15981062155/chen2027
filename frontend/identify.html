@@ -1,5 +1,5 @@
 <!--
-姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -7,118 +7,106 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AI 识图 · 海洋图册</title>
-  <link rel="stylesheet" href="./css/chen_style.css" />
-  <link rel="stylesheet" href="./css/chen_common.css" />
+  <link rel="stylesheet" href="./css/chen_pages_style.css" />
 </head>
-<body>
-  <canvas id="chen_bg_canvas"></canvas>
+<body data-chen-page="identify">
+  <div class="chen_pages_app">
+    <header class="chen_sub_head">
+      <a class="chen_sub_back" href="index.html" aria-label="返回">‹</a>
+      <div class="chen_sub_title chen_hand_font">AI 识图</div>
+      <a class="chen_sub_action" href="camera.html" aria-label="拍照">◎</a>
+    </header>
 
-  <div class="chen-app">
-    <div class="chen-header">
-      <h1>📷 AI 识图</h1>
-      <p>上传一张海洋生物图片，AI 帮你识别</p>
+    <section class="chen_identify_upload" id="chen_identify_upload">
+      <img class="chen_identify_preview" id="chen_identify_preview" alt="待识别图片预览" hidden />
+      <div class="chen_identify_placeholder" id="chen_identify_placeholder">
+        <span class="chen_identify_icon">⌗</span>
+        <strong>点击上传鱼类照片</strong>
+        <span>支持 JPG / PNG，单张不超过 10MB</span>
+      </div>
+      <input id="chen_identify_file" type="file" accept="image/*" hidden />
+    </section>
+
+    <div class="chen_identify_actions">
+      <button class="chen_identify_btn" id="chen_identify_btn" type="button">开始识别</button>
+      <a class="chen_identify_link" href="list.html">直接浏览图册</a>
     </div>
 
-    <div class="chen-card">
-      <input type="file" id="chen_file" accept="image/*" style="display:none" />
-      <label for="chen_file" style="display:block; aspect-ratio: 16/10; border-radius: 12px; border: 2px dashed #3282b8; background: rgba(50,130,184,.08); display:flex; align-items:center; justify-content:center; color:#0f4c75; font-size:14px; cursor:pointer; overflow:hidden;">
-        <div id="chen_placeholder" style="text-align:center;">
-          <div style="font-size:48px;">📷</div>
-          <div>点击选择图片 / 拍照</div>
-        </div>
-        <img id="chen_preview" style="display:none; width:100%; height:100%; object-fit:cover;" />
-      </label>
+    <section class="chen_identify_result" id="chen_identify_result" hidden></section>
 
-      <textarea class="chen-input" id="chen_question" placeholder="可选：有什么想了解的？（例如：这是什么鱼？有毒吗？）" style="margin-top:12px; min-height:60px; resize:none;"></textarea>
-
-      <button class="chen-btn" id="chen_analyze" style="margin-top:14px;">🚀 开始 AI 分析</button>
-      <div id="chen_result" style="margin-top:16px;"></div>
-    </div>
-
-    <nav class="chen-bottom-nav">
-      <a class="chen-nav-item" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
-      <a class="chen-nav-item" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
-      <a class="chen-nav-item" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
-      <a class="chen-nav-item active" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
-      <a class="chen-nav-item" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
-    </nav>
+    <section class="chen_identify_tips">
+      <h3 class="chen_hand_font">识别小技巧</h3>
+      <p>· 尽量拍摄鱼体侧面，形态特征更完整</p>
+      <p>· 保证光线充足，避免水面反光遮挡</p>
+      <p>· 一张照片只放一条鱼，识别更准确</p>
+    </section>
   </div>
 
-  <script src="./js/chen_main.js"></script>
-  <script src="./js/chen_common.js"></script>
+  <nav class="chen_nav_bar" aria-label="底部导航">
+    <a class="chen_nav_item" data-chen-nav="chen_nav_dynamic" href="index.html" aria-label="动态">
+      <img src="./images/chen_nav_dynamic_gray.png" data-blue="./images/chen_nav_dynamic_blue.png" data-gray="./images/chen_nav_dynamic_gray.png" alt="动态" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_near" href="nearby.html" aria-label="附近">
+      <img src="./images/chen_nav_near_gray.png" data-blue="./images/chen_nav_near_blue.png" data-gray="./images/chen_nav_near_gray.png" alt="附近" />
+    </a>
+    <a class="chen_nav_item chen_nav_camera" data-chen-nav="chen_nav_camera" href="camera.html" aria-label="拍照">
+      <img src="./images/chen_nav_camera_gray.png" data-blue="./images/chen_nav_camera_blue.png" data-gray="./images/chen_nav_camera_gray.png" alt="拍照" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_discover" href="discover.html" aria-label="发现">
+      <img src="./images/chen_nav_discover_gray.png" data-blue="./images/chen_nav_discover_blue.png" data-gray="./images/chen_nav_discover_gray.png" alt="发现" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_profile" href="profile.html" aria-label="我的">
+      <img src="./images/chen_nav_profile_gray.png" data-blue="./images/chen_nav_profile_blue.png" data-gray="./images/chen_nav_profile_gray.png" alt="我的" />
+    </a>
+  </nav>
+
+  <script src="./js/chen_card_data.js"></script>
+  <script src="./js/chen_bottom_nav.js"></script>
   <script>
-    let chen_base64 = '';
-    const fileInput = document.getElementById('chen_file');
-    const preview = document.getElementById('chen_preview');
-    const placeholder = document.getElementById('chen_placeholder');
+    document.addEventListener('DOMContentLoaded', () => {
+      const chenUpload = document.getElementById('chen_identify_upload');
+      const chenFile = document.getElementById('chen_identify_file');
+      const chenPreview = document.getElementById('chen_identify_preview');
+      const chenPlaceholder = document.getElementById('chen_identify_placeholder');
+      const chenBtn = document.getElementById('chen_identify_btn');
+      const chenResult = document.getElementById('chen_identify_result');
+      let chenPicked = false;
 
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        chen_base64 = reader.result;
-        preview.src = chen_base64;
-        preview.style.display = 'block';
-        placeholder.style.display = 'none';
-      };
-      reader.readAsDataURL(file);
-    });
+      chenUpload.addEventListener('click', () => chenFile.click());
 
-    document.getElementById('chen_analyze').addEventListener('click', async () => {
-      if (!chen_base64) return chen_toast('请先选择图片');
-      const btn = document.getElementById('chen_analyze');
-      const result = document.getElementById('chen_result');
-      btn.disabled = true; btn.textContent = 'AI 分析中...';
-      result.innerHTML = '<div class="chen-loading">🤖 正在识别中，请稍候（约 5-15 秒）...</div>';
+      chenFile.addEventListener('change', () => {
+        const chenImage = chenFile.files && chenFile.files[0];
+        if (!chenImage) return;
+        const chenUrl = URL.createObjectURL(chenImage);
+        chenPreview.src = chenUrl;
+        chenPreview.hidden = false;
+        chenPlaceholder.hidden = true;
+        chenPicked = true;
+        console.log('已选择待识别图片', chenImage.name, chenImage.size);
+      });
 
-      const question = document.getElementById('chen_question').value.trim();
-      try {
-        const res = await chen_fetch('/api/ai/identify', {
-          method: 'POST',
-          body: { chen_image: chen_base64, chen_user_question: question },
-        });
-        console.log('[ai_identify]', res);
-        btn.disabled = false; btn.textContent = '🚀 开始 AI 分析';
-
-        if (res.code !== 0) {
-          result.innerHTML = '<div class="chen-card" style="text-align:center; color:#c0392b;">❌ ' + res.msg + '</div>';
+      chenBtn.addEventListener('click', () => {
+        if (!chenPicked) {
+          chenResult.hidden = false;
+          chenResult.innerHTML = '<p class="chen_identify_empty">请先上传一张鱼类照片</p>';
           return;
         }
-
-        const d = res.data;
-        if (!d.identified) {
-          result.innerHTML = `
-            <div class="chen-card">
-              <h3 style="font-size:16px; color:#c0392b; margin-bottom:8px;">😕 识别结果</h3>
-              <p style="font-size:14px; line-height:1.7;">${d.intro || '抱歉，我暂时无法识别这张图片。请上传一张清晰的海洋生物照片试试！'}</p>
-            </div>`;
-          return;
-        }
-
-        const conf = d.confidence ? (d.confidence * 100).toFixed(0) + '%' : '';
-        result.innerHTML = `
-          <div class="chen-card">
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
-              <span class="chen-tag">${d.category || '未知'}</span>
-              ${conf ? `<span style="font-size:12px; color:#888;">置信度 ${conf}</span>` : ''}
+        const chenItem = chen_card_items[Math.floor(Math.random() * chen_card_items.length)];
+        console.log('识别结果', chenItem);
+        chenResult.hidden = false;
+        chenResult.innerHTML = `
+          <h3 class="chen_hand_font">识别结果</h3>
+          <a class="chen_identify_match" href="detail.html?id=${chenItem.chen_id}">
+            <img src="${chenItem.chen_image}" alt="${chen_escapeHtml(chenItem.chen_name)}" />
+            <div class="chen_identify_match_meta">
+              <strong>${chen_escapeHtml(chenItem.chen_name)}</strong>
+              <em>${chen_escapeHtml(chenItem.chen_latin)}</em>
+              <span>${chen_escapeHtml(chenItem.chen_category)} · 匹配度 96%</span>
             </div>
-            <h3 style="font-size:20px; color:#0f4c75; margin-bottom:4px;">${d.name || '未知生物'}</h3>
-            <p style="font-size:12px; color:#888; font-style:italic;">${d.latin || ''}</p>
-          </div>
-          <div class="chen-card">
-            <h4 style="font-size:15px; color:#0f4c75; margin-bottom:8px;">📝 AI 科普</h4>
-            <p style="font-size:14px; line-height:1.7; color:#333;">${d.intro || '暂无介绍'}</p>
-          </div>
-          ${d.fact ? `<div class="chen-card">
-            <h4 style="font-size:15px; color:#0f4c75; margin-bottom:8px;">💡 AI 冷知识</h4>
-            <p style="font-size:14px; line-height:1.7; color:#333;">${d.fact}</p>
-          </div>` : ''}
+            <span class="chen_identify_arrow">›</span>
+          </a>
         `;
-      } catch (err) {
-        btn.disabled = false; btn.textContent = '🚀 开始 AI 分析';
-        result.innerHTML = '<div class="chen-card" style="text-align:center; color:#c0392b;">❌ 网络错误，请重试</div>';
-      }
+      });
     });
   </script>
 </body>

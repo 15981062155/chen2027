@@ -1,5 +1,5 @@
 <!--
-姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：Tencent Hunyuan Hy
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -7,92 +7,144 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>我的 · 海洋图册</title>
-  <link rel="stylesheet" href="./css/chen_style.css" />
-  <link rel="stylesheet" href="./css/chen_common.css" />
+  <link rel="stylesheet" href="./css/chen_pages_style.css" />
+  <style>
+    /* 可点击区域统一反馈 */
+    a.chen_profile_avatar_link { display: inline-block; line-height: 0; }
+    a.chen_profile_name_link { color: inherit; text-decoration: none; }
+    a.chen_profile_stat {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: background .18s;
+    }
+    a.chen_profile_stat:hover { background: #f2fbfd; }
+    .chen_profile_grid_item { transition: color .18s, transform .18s; }
+    .chen_profile_grid_item:hover { color: #17b9d0; transform: translateY(-2px); }
+  </style>
 </head>
-<body>
-  <canvas id="chen_bg_canvas"></canvas>
+<body data-chen-page="profile">
+  <div class="chen_pages_app chen_full_screen">
+    <header class="chen_profile_head chen_hand_font">
+      <a href="index.html" class="chen_profile_head_icon" aria-label="动态">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9a6 6 0 0 1 12 0v5l2 2H4l2-2V9z" />
+          <path d="M10 20h4" />
+        </svg>
+      </a>
+      <h1 class="chen_profile_title">我的主页</h1>
+      <span class="chen_profile_head_icon">
+        <a href="identify.html" class="chen_profile_head_icon_link" aria-label="帮助与识图">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 13v-2a8 8 0 0 1 16 0v2" />
+            <rect x="3" y="13" width="4" height="6" rx="2" />
+            <rect x="17" y="13" width="4" height="6" rx="2" />
+            <path d="M19 19c0 2-2 3-4 3" />
+          </svg>
+        </a>
+        <a href="admin.html" class="chen_profile_head_icon_link" aria-label="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <circle cx="12" cy="12" r="7" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" />
+          </svg>
+        </a>
+      </span>
+    </header>
 
-  <div class="chen-app">
-    <div class="chen-header" style="padding-bottom: 8px;">
-      <h1>👤 我的</h1>
-    </div>
+    <section class="chen_profile_user chen_hand_font">
+      <a class="chen_profile_avatar_link" href="profile_detail.html?tab=settings" aria-label="个人资料">
+        <img class="chen_profile_avatar" src="./images/chen_profile_avatar.jpg" alt="用户头像" />
+      </a>
+      <a class="chen_profile_name_link" href="profile_detail.html?tab=settings">
+        <div class="chen_profile_name_row">
+          <span class="chen_profile_name">KanYu75011</span>
+          <span class="chen_profile_level">虾米LV7</span>
+        </div>
+      </a>
+      <div class="chen_profile_location">⌖ 不显示位置</div>
+      <div class="chen_profile_tags">
+        <span class="chen_profile_tag">其他</span>
+        <span class="chen_profile_tag">社会公众</span>
+      </div>
+      <p class="chen_profile_bio">喜欢养鱼、晒花</p>
 
-    <div class="chen-card" id="chen_user_card"></div>
+      <div class="chen_profile_stats">
+        <a class="chen_profile_stat" href="profile_detail.html?tab=follow"><b>10</b><span>关注</span></a>
+        <a class="chen_profile_stat" href="profile_detail.html?tab=fans"><b>10</b><span>粉丝</span></a>
+        <a class="chen_profile_stat" href="profile_detail.html?tab=obs"><b>12</b><span>观察</span></a>
+        <a class="chen_profile_stat" href="profile_detail.html?tab=identify"><b>12</b><span>鉴定</span></a>
+      </div>
+    </section>
 
-    <div style="padding: 0 16px; margin-top: 16px; color:#fff; font-size:15px; font-weight:700; text-shadow:0 2px 8px rgba(0,0,0,.3);">❤️ 我的收藏</div>
-    <div id="chen_fav_list" class="chen-grid"></div>
+    <section class="chen_profile_card">
+      <div class="chen_profile_card_title chen_hand_font">我的交易</div>
+      <div class="chen_profile_grid chen_hand_font">
+        <a class="chen_profile_grid_item" href="profile_detail.html?tab=publish"><span class="chen_profile_trade_icon">▢</span>我发布的 18</a>
+        <a class="chen_profile_grid_item" href="profile_detail.html?tab=sold"><span class="chen_profile_trade_icon">¥</span>我卖出的 12</a>
+        <a class="chen_profile_grid_item" href="profile_detail.html?tab=bought"><span class="chen_profile_trade_icon">▣</span>我买到的 10</a>
+        <a class="chen_profile_grid_item" href="profile_detail.html?tab=settings"><span class="chen_profile_trade_icon">⬡</span>交易设置</a>
+      </div>
+    </section>
 
-    <div class="chen-divider"></div>
+    <section class="chen_profile_card">
+      <div class="chen_profile_menu chen_hand_font">
+        <a class="chen_profile_grid_item" href="identify.html">
+          <svg class="chen_profile_menu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" /><circle cx="12" cy="12" r="2" /></svg>
+          识别
+        </a>
+        <a class="chen_profile_grid_item" href="profile_detail.html?tab=contrib">
+          <svg class="chen_profile_menu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" /><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 20h8" /></svg>
+          贡献
+        </a>
+        <a class="chen_profile_grid_item" href="list.html?title=百科">
+          <svg class="chen_profile_menu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7zM7 3v16M17 3v16" /></svg>
+          百科
+        </a>
+        <a class="chen_profile_grid_item" href="discover.html">
+          <svg class="chen_profile_menu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" /><path d="M8 8h2M14 8h2M8 12h2M14 12h2M8 16h8" /></svg>
+          企业
+        </a>
+        <a class="chen_profile_grid_item" href="profile_detail.html?tab=fav">
+          <svg class="chen_profile_menu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" /></svg>
+          收藏
+        </a>
+      </div>
+    </section>
 
-    <a class="chen-link-row" href="database.html">
-      <span class="chen-link-icon">🗄️</span>
-      <span class="chen-link-text">数据库连接测试</span>
-      <span class="chen-link-arrow">›</span>
-    </a>
+    <section class="chen_profile_section_head chen_hand_font">
+      <span class="chen_profile_section_title">我的动态</span>
+      <input class="chen_profile_search" type="search" placeholder="⌕ 搜索我的海洋图册" onclick="location.href='search.html'" />
+    </section>
 
-    <a class="chen-link-row" href="admin.html" style="background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(50,130,184,.08)); border: 1.5px dashed #3282b8;">
-      <span class="chen-link-icon">⚙️</span>
-      <span class="chen-link-text" style="color:#0f4c75; font-weight:700;">管理端入口</span>
-      <span class="chen-link-arrow">›</span>
-    </a>
-
-    <div style="padding: 16px;">
-      <button class="chen-btn chen-btn-danger" id="chen_logout_btn" style="display:none;">退出登录</button>
-    </div>
-
-    <nav class="chen-bottom-nav">
-      <a class="chen-nav-item" href="index.html"><span class="chen-nav-icon">🏠</span>首页</a>
-      <a class="chen-nav-item" href="list.html"><span class="chen-nav-icon">📖</span>图册</a>
-      <a class="chen-nav-item" href="search.html"><span class="chen-nav-icon">🔍</span>搜索</a>
-      <a class="chen-nav-item" href="identify.html"><span class="chen-nav-icon">📷</span>识图</a>
-      <a class="chen-nav-item active" href="profile.html"><span class="chen-nav-icon">👤</span>我的</a>
+    <nav class="chen_profile_tabs chen_hand_font">
+      <a class="chen_profile_tab chen_profile_tab_active" href="index.html">海洋图册</a>
+      <a class="chen_profile_tab" href="identify.html">鉴定</a>
+      <a class="chen_profile_tab" href="profile_detail.html?tab=article">文章</a>
+      <a class="chen_profile_tab" href="discover.html">企业</a>
+      <a class="chen_profile_tab" href="profile_detail.html?tab=product">商品</a>
     </nav>
   </div>
 
-  <script src="./js/chen_main.js"></script>
-  <script src="./js/chen_common.js"></script>
-  <script>
-    const card = document.getElementById('chen_user_card');
-    const favList = document.getElementById('chen_fav_list');
-    const logoutBtn = document.getElementById('chen_logout_btn');
+  <nav class="chen_nav_bar" aria-label="底部导航">
+    <a class="chen_nav_item" data-chen-nav="chen_nav_dynamic" href="index.html" aria-label="动态">
+      <img src="./images/chen_nav_dynamic_gray.png" data-blue="./images/chen_nav_dynamic_blue.png" data-gray="./images/chen_nav_dynamic_gray.png" alt="动态" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_near" href="nearby.html" aria-label="附近">
+      <img src="./images/chen_nav_near_gray.png" data-blue="./images/chen_nav_near_blue.png" data-gray="./images/chen_nav_near_gray.png" alt="附近" />
+    </a>
+    <a class="chen_nav_item chen_nav_camera" data-chen-nav="chen_nav_camera" href="camera.html" aria-label="拍照">
+      <img src="./images/chen_nav_camera_gray.png" data-blue="./images/chen_nav_camera_blue.png" data-gray="./images/chen_nav_camera_gray.png" alt="拍照" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_discover" href="discover.html" aria-label="发现">
+      <img src="./images/chen_nav_discover_gray.png" data-blue="./images/chen_nav_discover_blue.png" data-gray="./images/chen_nav_discover_gray.png" alt="发现" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_profile" href="profile.html" aria-label="我的">
+      <img src="./images/chen_nav_profile_gray.png" data-blue="./images/chen_nav_profile_blue.png" data-gray="./images/chen_nav_profile_gray.png" alt="我的" />
+    </a>
+  </nav>
 
-    const user = chen_user.get();
-    if (!user) {
-      card.innerHTML = `
-        <div style="text-align:center; padding: 10px 0;">
-          <div class="chen-avatar" style="margin:0 auto 12px;">🌊</div>
-          <h3 style="font-size:17px; color:#0f4c75;">未登录</h3>
-          <p style="font-size:13px; color:#888; margin:6px 0 14px;">登录后可收藏海洋生物、使用 AI 识图</p>
-          <a class="chen-btn" href="login.html" style="display:block; width:100%;">立即登录</a>
-          <a class="chen-btn chen-btn-secondary" href="register.html" style="display:block; width:100%; margin-top:10px;">注册新账号</a>
-        </div>`;
-    } else {
-      logoutBtn.style.display = 'block';
-      card.innerHTML = `
-        <div style="display:flex; align-items:center; gap:14px;">
-          <div class="chen-avatar">${(user.chen_nickname || user.chen_username)[0]}</div>
-          <div style="flex:1;">
-            <h3 style="font-size:17px; color:#0f4c75;">${user.chen_nickname || user.chen_username}</h3>
-            <p style="font-size:12px; color:#888;">@${user.chen_username}</p>
-            <p style="font-size:12px; color:#888; margin-top:4px;">ID: ${user.chen_id}</p>
-          </div>
-        </div>`;
-
-      chen_fetch('/api/behavior/favorites/' + user.chen_id).then(res => {
-        if (res.code !== 0 || res.data.length === 0) {
-          favList.innerHTML = '<div class="chen-empty" style="grid-column:1/-1;"><div class="chen-emoji">📭</div><p>还没有收藏，快去图册页收藏喜欢的海洋生物吧！</p></div>';
-          return;
-        }
-        favList.innerHTML = res.data.map(chen_renderSpeciesCard).join('');
-      });
-    }
-
-    logoutBtn.addEventListener('click', () => {
-      chen_user.clear();
-      chen_toast('已退出登录');
-      setTimeout(() => location.reload(), 500);
-    });
-  </script>
+  <script src="./js/chen_bottom_nav.js"></script>
 </body>
 </html>

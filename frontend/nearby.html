@@ -1,0 +1,142 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>附近 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_pages_style.css" />
+  <link rel="stylesheet" href="./css/chen_nearby_style.css" />
+</head>
+<body data-chen-page="nearby">
+  <div class="chen_pages_app">
+    <header class="chen_nearby_head chen_hand_font">
+      <a class="chen_nearby_search" href="search.html" aria-label="搜索">⌕</a>
+      <div class="chen_nearby_tabs">
+        <a class="chen_nearby_tab chen_nearby_tab_active" href="camera.html">拍照</a>
+        <a class="chen_nearby_tab" href="nearby.html">观察</a>
+        <a class="chen_nearby_tab" href="list.html">列表</a>
+      </div>
+      <a class="chen_nearby_trophy_link" href="profile.html" aria-label="人气榜">
+        <svg class="chen_nearby_trophy" viewBox="0 0 24 24" fill="none" stroke="#17b9d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 4h10v5a5 5 0 0 1-10 0V4z" />
+          <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" />
+          <path d="M12 14v4M8 20h8M9 18h6" />
+        </svg>
+      </a>
+    </header>
+
+    <!-- Canvas 矢量地图：真的缩放/平移，像高德一样分级渲染 -->
+    <div class="chen_nearby_map_wrap" id="chen_map_wrap">
+      <canvas class="chen_map_canvas" id="chen_map_canvas"></canvas>
+
+      <div class="chen_map_markers" id="chen_map_markers">
+        <!-- 我的位置 -->
+        <div class="chen_map_me" data-wx="2000" data-wy="2120" id="chen_map_me"></div>
+
+        <!-- 有鱼的标注点 -->
+        <a class="chen_map_marker" href="detail.html?id=101" data-chen-id="101" data-wx="760" data-wy="2520" title="海鲇">
+          <span class="chen_map_marker_photo"><img src="./images/chen_card_fish_01.jpg" alt="海鲇" draggable="false" /></span>
+          <span class="chen_map_marker_label chen_hand_font">海鲇</span>
+        </a>
+        <a class="chen_map_marker" href="detail.html?id=102" data-chen-id="102" data-wx="1520" data-wy="2600" title="锯点东方鲀">
+          <span class="chen_map_marker_photo"><img src="./images/chen_card_fish_02.jpg" alt="锯点东方鲀" draggable="false" /></span>
+          <span class="chen_map_marker_label chen_hand_font">锯点东方鲀</span>
+        </a>
+        <a class="chen_map_marker" href="detail.html?id=104" data-chen-id="104" data-wx="2680" data-wy="2510" title="尾斑光鳃鱼">
+          <span class="chen_map_marker_photo"><img src="./images/chen_card_fish_04.jpg" alt="尾斑光鳃鱼" draggable="false" /></span>
+          <span class="chen_map_marker_label chen_hand_font">尾斑光鳃鱼</span>
+        </a>
+        <a class="chen_map_marker" href="detail.html?id=105" data-chen-id="105" data-wx="1140" data-wy="1560" title="子陵吻虾虎鱼">
+          <span class="chen_map_marker_photo"><img src="./images/chen_card_fish_05.jpg" alt="子陵吻虾虎鱼" draggable="false" /></span>
+          <span class="chen_map_marker_label chen_hand_font">子陵吻虾虎鱼</span>
+        </a>
+        <a class="chen_map_marker" href="detail.html?id=106" data-chen-id="106" data-wx="2820" data-wy="1560" title="杂色杜父鱼">
+          <span class="chen_map_marker_photo"><img src="./images/chen_card_fish_06.jpg" alt="杂色杜父鱼" draggable="false" /></span>
+          <span class="chen_map_marker_label chen_hand_font">杂色杜父鱼</span>
+        </a>
+        <a class="chen_map_marker" href="detail.html?id=108" data-chen-id="108" data-wx="3340" data-wy="2470" title="颈带鲻">
+          <span class="chen_map_marker_photo"><img src="./images/chen_card_fish_08.jpg" alt="颈带鲻" draggable="false" /></span>
+          <span class="chen_map_marker_label chen_hand_font">颈带鲻</span>
+        </a>
+        <a class="chen_map_marker" href="detail.html?id=109" data-chen-id="109" data-wx="2000" data-wy="2560" title="长棘银鲈">
+          <span class="chen_map_marker_photo"><img src="./images/chen_card_fish_09.jpg" alt="长棘银鲈" draggable="false" /></span>
+          <span class="chen_map_marker_label chen_hand_font">长棘银鲈</span>
+        </a>
+        <a class="chen_map_marker" href="detail.html?id=112" data-chen-id="112" data-wx="2620" data-wy="3520" title="文蛤">
+          <span class="chen_map_marker_photo"><img src="./images/chen_card_fish_12.jpg" alt="文蛤" draggable="false" /></span>
+          <span class="chen_map_marker_label chen_hand_font">文蛤</span>
+        </a>
+      </div>
+
+      <!-- 人气物种角标 -->
+      <a class="chen_map_hot_tag chen_hand_font" href="profile.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2c1.5 3.2.6 4.8-.8 6.4C9.7 10.2 8 11.8 8 14.4A4.2 4.2 0 0 0 12.2 18c2.4 0 4.2-1.7 4.2-4.1 0-1.3-.4-2.3-1-3.3-.5.9-1.1 1.5-1.9 1.8.6-2.9.1-6.2-1.5-10.4z" />
+          <path d="M12 21a6 6 0 0 0 6-6c0-1.2-.3-2.2-.8-3.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span>人气物种</span>
+      </a>
+
+      <!-- 比例尺 -->
+      <div class="chen_map_scale">
+        <span class="chen_map_scale_bar" id="chen_map_scale_bar"></span>
+        <span class="chen_map_scale_text chen_hand_font" id="chen_map_scale_text">500米</span>
+      </div>
+
+      <!-- 右侧缩放按钮 -->
+      <div class="chen_map_zoom_ctrl">
+        <button class="chen_map_zoom_btn" id="chen_zoom_in" type="button" aria-label="放大地图">＋</button>
+        <button class="chen_map_zoom_btn" id="chen_zoom_out" type="button" aria-label="缩小地图">－</button>
+      </div>
+
+      <!-- 左下工具 -->
+      <div class="chen_nearby_float_tools">
+        <button class="chen_nearby_float_tool" id="chen_map_reset" type="button" aria-label="重置地图">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 11a8 8 0 1 0-2.3 6" />
+            <path d="M20 5v6h-6" />
+          </svg>
+        </button>
+        <button class="chen_nearby_float_tool" id="chen_map_locate" type="button" aria-label="回到我的位置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="7" />
+            <circle cx="12" cy="12" r="2.5" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <section class="chen_nearby_sheet" id="chen_nearby_sheet" aria-live="polite">
+      <div class="chen_nearby_sheet_bar"></div>
+      <button class="chen_nearby_sheet_close" id="chen_nearby_sheet_close" aria-label="关闭">×</button>
+      <div class="chen_nearby_sheet_inner" id="chen_nearby_sheet_inner"></div>
+    </section>
+  </div>
+
+  <nav class="chen_nav_bar" aria-label="底部导航">
+    <a class="chen_nav_item" data-chen-nav="chen_nav_dynamic" href="index.html" aria-label="动态">
+      <img src="./images/chen_nav_dynamic_gray.png" data-blue="./images/chen_nav_dynamic_blue.png" data-gray="./images/chen_nav_dynamic_gray.png" alt="动态" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_near" href="nearby.html" aria-label="附近">
+      <img src="./images/chen_nav_near_gray.png" data-blue="./images/chen_nav_near_blue.png" data-gray="./images/chen_nav_near_gray.png" alt="附近" />
+    </a>
+    <a class="chen_nav_item chen_nav_camera" data-chen-nav="chen_nav_camera" href="camera.html" aria-label="拍照">
+      <img src="./images/chen_nav_camera_gray.png" data-blue="./images/chen_nav_camera_blue.png" data-gray="./images/chen_nav_camera_gray.png" alt="拍照" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_discover" href="discover.html" aria-label="发现">
+      <img src="./images/chen_nav_discover_gray.png" data-blue="./images/chen_nav_discover_blue.png" data-gray="./images/chen_nav_discover_gray.png" alt="发现" />
+    </a>
+    <a class="chen_nav_item" data-chen-nav="chen_nav_profile" href="profile.html" aria-label="我的">
+      <img src="./images/chen_nav_profile_gray.png" data-blue="./images/chen_nav_profile_blue.png" data-gray="./images/chen_nav_profile_gray.png" alt="我的" />
+    </a>
+  </nav>
+
+  <script src="./js/chen_card_data.js"></script>
+  <script src="./js/chen_bottom_nav.js"></script>
+  <script src="./js/chen_nearby_map.js"></script>
+</body>
+</html>

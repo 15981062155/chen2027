@@ -3,3 +3,15 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# 临时文件与编辑器产物
+chen_edge_temp*/
+.trae-html-share-packages/
+.playwright-cli/
+~$*
+~WRL*.tmp
+*.tmp
+
+# 报告验证截图与预览（仅本地留档）
+_shots/
+_report_preview.pdf

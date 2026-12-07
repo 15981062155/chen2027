@@ -1,0 +1,243 @@
+<!--
+姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据列表 · 海洋图册</title>
+  <link rel="stylesheet" href="./css/chen_common.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f5f6f8;
+      color: #333;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .chen_data_shell {
+      width: 100%;
+      min-height: 100vh;
+      padding: clamp(18px, 2vw, 34px) clamp(18px, 2.6vw, 48px) 40px;
+    }
+    .chen_data_top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .chen_data_title_box h1 {
+      margin: 0;
+      color: #222;
+      font-family: "KaiTi", "STKaiti", "楷体", serif;
+      font-size: clamp(22px, 2.1vw, 30px);
+      letter-spacing: 3px;
+    }
+    .chen_data_title_box p { margin: 6px 0 0; color: #999; font-size: 13px; }
+    .chen_data_back {
+      padding: 9px 18px;
+      border: 1px solid #e3e8ea;
+      border-radius: 999px;
+      background: #fff;
+      color: #5c6b72;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .chen_data_panel {
+      padding: clamp(16px, 1.6vw, 26px);
+      border: 1px solid #eef0f2;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .03);
+    }
+    .chen_data_bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .chen_data_bar h2 {
+      margin: 0;
+      color: #222;
+      font-family: "KaiTi", "STKaiti", "楷体", serif;
+      font-size: 17px;
+      letter-spacing: 1px;
+    }
+    .chen_data_bar span { color: #999; font-size: 12px; }
+    .chen_data_wrap { width: 100%; overflow-x: auto; }
+    .chen_data_table { width: 100%; border-collapse: collapse; }
+    .chen_data_table th {
+      padding: 12px 14px;
+      background: #f6fbfc;
+      color: #7a8a93;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .chen_data_table th:first-child { border-radius: 10px 0 0 10px; }
+    .chen_data_table th:last-child { border-radius: 0 10px 10px 0; }
+    .chen_data_table td {
+      padding: 14px;
+      border-bottom: 1px solid #f3f5f6;
+      color: #444;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .chen_data_table tbody tr:hover td { background: #fafdfe; }
+    .chen_data_tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e9f8fb;
+      color: #17b9d0;
+      font-size: 12px;
+    }
+    .chen_data_pagination { display: flex; justify-content: center; gap: 8px; padding-top: 18px; }
+    .chen_data_pagination button {
+      min-width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 10px;
+      background: #f2f6f7;
+      color: #5b7b83;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chen_data_pagination button.active { background: #17b9d0; color: #fff; }
+    .chen_data_empty { padding: 50px 0; color: #999; text-align: center; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="chen_data_shell">
+    <div class="chen_data_top">
+      <div class="chen_data_title_box">
+        <h1 id="chen_data_title">数据列表</h1>
+        <p id="chen_data_sub">海洋图册 · 管理后台</p>
+      </div>
+      <a href="admin.html" class="chen_data_back">← 返回管理后台</a>
+    </div>
+
+    <section class="chen_data_panel">
+      <div class="chen_data_bar">
+        <h2 id="chen_data_section">记录</h2>
+        <span id="chen_data_total">加载中…</span>
+      </div>
+      <div class="chen_data_wrap">
+        <table class="chen_data_table">
+          <thead id="chen_data_thead"></thead>
+          <tbody id="chen_data_tbody"></tbody>
+        </table>
+        <p class="chen_data_empty" id="chen_data_empty" hidden>暂无记录</p>
+      </div>
+      <div class="chen_data_pagination" id="chen_data_pagination"></div>
+    </section>
+  </div>
+
+  <script src="./js/chen_common.js"></script>
+  <script>
+    if (!chen_admin.get()) location.replace('admin.html');
+
+    const chen_type = new URLSearchParams(location.search).get('type') || 'user';
+    const chen_cfg = {
+      user: { title: '注册用户', section: '用户列表', api: '/api/admin/users', sub: '共 10 位注册用户，按注册先后倒序' },
+      species: { title: '收录物种', section: '物种列表', api: '/api/admin/species', sub: '前台图册收录的全部物种' },
+      behavior: { title: '行为日志', section: '行为日志', api: '/api/admin/behaviors', sub: '用户的浏览与收藏行为记录' },
+    }[chen_type] || { title: '注册用户', section: '用户列表', api: '/api/admin/users', sub: '' };
+
+    let chen_page = 1;
+    const chen_size = 20;
+
+    document.getElementById('chen_data_title').textContent = chen_cfg.title;
+    document.getElementById('chen_data_section').textContent = chen_cfg.section;
+    document.getElementById('chen_data_sub').textContent = '海洋图册 · 管理后台 · ' + chen_cfg.sub;
+    document.title = chen_cfg.title + ' · 海洋图册管理后台';
+
+    function chen_time(v) {
+      if (!v) return '';
+      return String(v).replace('T', ' ').slice(0, 19);
+    }
+
+    function chen_escapeHtml(text) {
+      return String(text == null ? '' : text).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[c]));
+    }
+
+    function chen_renderHead() {
+      const heads = {
+        user: ['ID', '用户名', '昵称', '个人简介', '注册时间'],
+        species: ['ID', '名称', '学名', '分类', '浏览', '收藏', '排序'],
+        behavior: ['ID', '用户', '物种', '动作', '时间'],
+      }[chen_type];
+      document.getElementById('chen_data_thead').innerHTML = '<tr>' + heads.map((h) => `<th>${h}</th>`).join('') + '</tr>';
+    }
+
+    function chen_renderRows(list) {
+      if (chen_type === 'user') {
+        return list.map((u) => `
+          <tr>
+            <td>${u.chen_id}</td>
+            <td><strong>${chen_escapeHtml(u.chen_username)}</strong></td>
+            <td>${chen_escapeHtml(u.chen_nickname || '-')}</td>
+            <td>${chen_escapeHtml(u.chen_bio || '-')}</td>
+            <td>${chen_time(u.chen_created_at)}</td>
+          </tr>`).join('');
+      }
+      if (chen_type === 'species') {
+        return list.map((s) => `
+          <tr>
+            <td>${s.chen_id}</td>
+            <td><a class="chen_species_link" style="color:#17b9d0;font-weight:600;text-decoration:none;" href="detail.html?id=${s.chen_id}">${chen_escapeHtml(s.chen_name)}</a></td>
+            <td style="font-style:italic;color:#999;">${chen_escapeHtml(s.chen_latin || '')}</td>
+            <td><span class="chen_data_tag">${chen_escapeHtml(s.chen_category)}</span></td>
+            <td>${s.chen_views}</td>
+            <td>${s.chen_favorites}</td>
+            <td>${s.chen_sort}</td>
+          </tr>`).join('');
+      }
+      const chen_actionMap = { view: '浏览', fav: '收藏', unfav: '取消收藏' };
+      return list.map((b) => `
+        <tr>
+          <td>${b.chen_id}</td>
+          <td>${chen_escapeHtml(b.chen_nickname || b.chen_username || ('用户#' + b.chen_user_id))}</td>
+          <td>${chen_escapeHtml(b.chen_name || ('物种#' + b.chen_species_id))}</td>
+          <td><span class="chen_data_tag">${chen_actionMap[b.chen_action] || b.chen_action}</span></td>
+          <td>${chen_time(b.chen_created_at)}</td>
+        </tr>`).join('');
+    }
+
+    async function chen_load() {
+      const res = await chen_fetch(`${chen_cfg.api}?page=${chen_page}&size=${chen_size}`);
+      console.log('[admin_data]', chen_type, res);
+      if (res.code !== 0) { chen_toast(res.msg); return; }
+      const data = res.data;
+      const list = data.chen_list || [];
+      document.getElementById('chen_data_total').textContent = `共 ${data.chen_total} 条 · 第 ${chen_page} 页`;
+      document.getElementById('chen_data_tbody').innerHTML = chen_renderRows(list);
+      document.getElementById('chen_data_empty').hidden = list.length > 0;
+
+      const totalPages = Math.max(1, Math.ceil(data.chen_total / chen_size));
+      const pag = document.getElementById('chen_data_pagination');
+      let html = '';
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button class="${i === chen_page ? 'active' : ''}" data-p="${i}">${i}</button>`;
+      }
+      pag.innerHTML = html;
+      pag.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+        chen_page = parseInt(b.dataset.p, 10);
+        chen_load();
+      }));
+    }
+
+    chen_renderHead();
+    chen_load();
+  </script>
+</body>
+</html>
