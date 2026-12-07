@@ -15,3 +15,5 @@ chen_edge_temp*/
 # 报告验证截图与预览（仅本地留档）
 _shots/
 _report_preview.pdf
+
+*.yaml
