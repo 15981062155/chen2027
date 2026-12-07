@@ -1,0 +1,13 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - heading "海洋图册 · 管理后台" [level=1] [ref=e5]
+    - paragraph [ref=e6]: 海洋图册 · 管理员登录
+  - generic [ref=e7]:
+    - generic [ref=e8]: 管理员账号
+    - textbox [ref=e9]: admin
+  - generic [ref=e10]:
+    - generic [ref=e11]: 密码
+    - textbox [ref=e12]: admin123
+  - button "登 录" [ref=e13] [cursor=pointer]
+  - link "← 返回我的页面" [ref=e14] [cursor=pointer]:
+    - /url: profile.html

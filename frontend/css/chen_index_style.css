@@ -49,6 +49,14 @@ body {
   object-fit: contain;
 }
 
+/* 自定义搜索图标（内联 SVG，本地绘制） */
+.chen_icon_search {
+  display: block;
+  flex: 0 0 23px;
+  color: #666;
+  stroke: currentColor;
+}
+
 .chen_search_placeholder {
   font-family: "KaiTi", "STKaiti", "楷体", serif;
   font-size: 17px;

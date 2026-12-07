@@ -207,6 +207,24 @@ body {
   height: 28px;
 }
 
+/* 自定义拍照页图标：铃铛 / 耳机 / 设置（内联 SVG，本地绘制） */
+.chen_camera_head_icon .chen_icon_bell,
+.chen_camera_head_icon .chen_icon_headset,
+.chen_camera_head_icon .chen_icon_settings {
+  display: block;
+  width: 28px;
+  height: 28px;
+  color: currentColor;
+  stroke: currentColor;
+  transition: transform .18s;
+}
+
+.chen_camera_head_icon:hover .chen_icon_bell,
+.chen_camera_head_icon:hover .chen_icon_headset,
+.chen_camera_head_icon:hover .chen_icon_settings {
+  transform: translateY(-1px);
+}
+
 .chen_camera_import {
   position: absolute;
   left: 50%;

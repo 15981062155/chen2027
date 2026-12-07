@@ -50,6 +50,21 @@
   height: 22px;
 }
 
+/* 自定义地图工具图标：刷新 / 定位（内联 SVG，本地绘制） */
+.chen_nearby_float_tool .chen_icon_refresh,
+.chen_nearby_float_tool .chen_icon_locate {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+}
+
+.chen_nearby_float_tool:hover .chen_icon_refresh,
+.chen_nearby_float_tool:hover .chen_icon_locate {
+  stroke: #17b9d0;
+}
+
 .chen_nearby_sheet {
   position: fixed;
   left: 0;
@@ -278,6 +293,14 @@
   height: 20px;
   fill: #ff4d4f;
   stroke: #ff4d4f;
+}
+
+/* 自定义火焰图标：人气物种角标（内联 SVG，本地绘制） */
+.chen_map_hot_tag .chen_icon_trophy,
+.chen_map_hot_tag .chen_icon_flame {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
 
 /* ---------- 比例尺 ---------- */

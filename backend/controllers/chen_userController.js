@@ -1,5 +1,6 @@
 // 姓名：【陈曦】 | 学号：【24001010121】 | 时间：2026-12-03 | 大模型：Trae AI
 const chen_pool = require('../config/chen_db');
+const { chen_md5, chen_passwordMatch } = require('../utils/chen_crypto');
 
 async function chen_register(chen_req, chen_res) {
   const { chen_username, chen_password, chen_nickname } = chen_req.body || {};
@@ -16,7 +17,7 @@ async function chen_register(chen_req, chen_res) {
     }
     const [chen_r] = await chen_pool.query(
       'INSERT INTO chen_user (chen_username, chen_password, chen_nickname) VALUES (?, ?, ?)',
-      [chen_username, chen_password, chen_nickname || chen_username]
+      [chen_username, chen_md5(chen_password), chen_nickname || chen_username]
     );
     chen_res.json({
       code: 0,
@@ -36,10 +37,10 @@ async function chen_login(chen_req, chen_res) {
   }
   try {
     const [chen_rows] = await chen_pool.query(
-      'SELECT chen_id, chen_username, chen_password, chen_nickname, chen_avatar, chen_bio FROM chen_user WHERE chen_username = ? AND chen_password = ?',
-      [chen_username, chen_password]
+      'SELECT chen_id, chen_username, chen_password, chen_nickname, chen_avatar, chen_bio FROM chen_user WHERE chen_username = ?',
+      [chen_username]
     );
-    if (chen_rows.length === 0) {
+    if (chen_rows.length === 0 || !chen_passwordMatch(chen_password, chen_rows[0].chen_password)) {
       return chen_res.json({ code: 1, msg: '用户名或密码错误', data: null });
     }
     const chen_u = chen_rows[0];

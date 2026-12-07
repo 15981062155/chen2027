@@ -16,17 +16,32 @@ const chen_user = {
   id() { const u = chen_user.get(); return u ? u.chen_id : 0; },
 };
 
+const chen_admin_token_key = 'chen_admin_token';
+
 const chen_admin = {
   get() { return chen_store.get('chen_admin'); },
-  set(u) { chen_store.set('chen_admin', u); },
-  clear() { chen_store.del('chen_admin'); },
+  set(u) {
+    chen_store.set('chen_admin', u);
+    if (u && u.chen_token) localStorage.setItem(chen_admin_token_key, u.chen_token);
+  },
+  clear() {
+    chen_store.del('chen_admin');
+    localStorage.removeItem(chen_admin_token_key);
+  },
+  token() { return localStorage.getItem(chen_admin_token_key) || ''; },
 };
 
 async function chen_fetch(path, opts = {}) {
   const url = (path.startsWith('http') ? '' : CHEN_API) + path;
+  const chen_headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+  // 后台接口统一携带管理员 token；登录接口本身不需要 token
+  if (path.startsWith('/api/admin/') && path !== '/api/admin/login') {
+    const chen_token = chen_admin.token();
+    if (chen_token) chen_headers.Authorization = `Bearer ${chen_token}`;
+  }
   const res = await fetch(url, {
-    headers: { 'Content-Type': 'application/json' },
     ...opts,
+    headers: chen_headers,
     body: opts.body && typeof opts.body === 'object' ? JSON.stringify(opts.body) : opts.body,
   });
   return res.json();

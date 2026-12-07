@@ -191,6 +191,30 @@
     }
     .chen_panel_note { color: #999; font-size: 12px; }
 
+    /* 仪表盘图表（本地 ECharts） */
+    .chen_panel_head h2 .chen_icon_chart {
+      display: inline-block;
+      width: 19px;
+      height: 19px;
+      margin-right: 6px;
+      color: #17b9d0;
+      stroke: currentColor;
+      vertical-align: -3px;
+    }
+    .chen_chart_box {
+      width: 100%;
+      height: 340px;
+      min-height: 260px;
+    }
+    .chen_chart_empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #999;
+      font-size: 13px;
+    }
+
     /* 热门物种 */
     .chen_toplist { margin: 0; padding: 0; list-style: none; }
     .chen_toplist li {
@@ -352,6 +376,7 @@
 
     @media (max-width: 820px) {
       .chen_stat_grid { grid-template-columns: 1fr; }
+      .chen_chart_box { height: 300px; }
       .chen_admin-table th, .chen-admin-table td { padding: 10px 8px; font-size: 12px; }
     }
   </style>
@@ -400,6 +425,23 @@
       <div class="chen_stat_card" data-chen-go="admin_detail.html?type=behavior" title="查看行为日志">
         <div class="chen-num" id="chen_stat_behavior">-</div>
         <div class="chen-label">行为日志数</div>
+      </div>
+    </section>
+
+    <section class="chen_panel" id="chen_panel_chart">
+      <div class="chen_panel_head">
+        <h2>
+          <svg class="chen_icon_chart" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20V4M4 20h16" />
+            <rect x="7" y="12" width="3" height="6" rx="1" />
+            <rect x="12" y="8" width="3" height="10" rx="1" />
+            <rect x="17" y="5" width="3" height="13" rx="1" />
+          </svg>热门物种数据图表
+        </h2>
+        <span class="chen_panel_note">数据来源 /api/admin/stats</span>
+      </div>
+      <div class="chen_chart_box" id="chen_chart_box" role="img" aria-label="热门物种浏览量与收藏量柱状图">
+        <div class="chen_chart_empty">图表加载中…</div>
       </div>
     </section>
 
@@ -460,8 +502,11 @@
     </div>
   </div>
 
+  <script src="./js/chen_echarts.min.js"></script>
   <script src="./js/chen_common.js"></script>
   <script>
+    const chen_echarts = window.echarts || null;
+    let chen_chart = null;
     let chen_adminEditId = null;
     let chen_page = 1;
     const chen_size = 10;
@@ -484,11 +529,19 @@
       const password = document.getElementById('chen_admin_pwd').value.trim();
       const res = await chen_fetch('/api/admin/login', { method: 'POST', body: { chen_username: username, chen_password: password } });
       console.log('[admin_login]', res);
-      if (res.code === 0) { chen_admin.set(res.data); chen_showDashboard(); chen_toast('登录成功'); }
-      else chen_toast(res.msg);
+      if (res.code === 0) {
+        chen_admin.set(res.data);
+        if (res.data && res.data.chen_token) localStorage.setItem('chen_admin_token', res.data.chen_token);
+        chen_showDashboard();
+        chen_toast('登录成功');
+      } else chen_toast(res.msg);
     });
 
-    document.getElementById('chen_admin_logout').addEventListener('click', () => { chen_admin.clear(); location.reload(); });
+    document.getElementById('chen_admin_logout').addEventListener('click', () => {
+      chen_admin.clear();
+      localStorage.removeItem('chen_admin_token');
+      location.reload();
+    });
 
     document.querySelectorAll('.chen_stat_card').forEach((card) => {
       card.addEventListener('click', () => {
@@ -498,9 +551,69 @@
       });
     });
 
+    // 根据 /api/admin/stats 的真实数据渲染本地 ECharts 图表
+    function chen_renderChart(chen_list) {
+      const chenChartBox = document.getElementById('chen_chart_box');
+      if (!Array.isArray(chen_list) || chen_list.length === 0 || !chen_echarts) {
+        if (chen_chart) { chen_chart.dispose(); chen_chart = null; }
+        chenChartBox.innerHTML = '<div class="chen_chart_empty">暂无统计数据</div>';
+        return;
+      }
+      if (!chen_chart) {
+        chen_chart = chen_echarts.init(chenChartBox);
+        window.addEventListener('resize', () => { if (chen_chart) chen_chart.resize(); });
+      }
+      const chenNames = chen_list.map((s) => s.chen_name);
+      chen_chart.setOption({
+        color: ['#17b9d0', '#f5a623'],
+        title: {
+          text: '热门物种 TOP5 数据对比',
+          subtext: '浏览量 / 收藏量（来源 /api/admin/stats）',
+          left: 'center',
+          textStyle: { fontFamily: 'KaiTi, STKaiti, 楷体, serif', fontSize: 16, color: '#222' },
+          subtextStyle: { color: '#999', fontSize: 11 },
+        },
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+        legend: { data: ['浏览量', '收藏量'], top: 52, textStyle: { color: '#666' } },
+        grid: { left: '3%', right: '4%', bottom: '10%', top: 94, containLabel: true },
+        xAxis: {
+          type: 'category',
+          data: chenNames,
+          axisLabel: {
+            color: '#666',
+            fontSize: 11,
+            interval: 0,
+            rotate: chenNames.some((n) => String(n).length > 4) ? 18 : 0,
+          },
+        },
+        yAxis: {
+          type: 'value',
+          name: '次数',
+          nameTextStyle: { color: '#999' },
+          axisLabel: { color: '#999' },
+          splitLine: { lineStyle: { color: '#eef2f3' } },
+        },
+        series: [
+          {
+            name: '浏览量', type: 'bar', barMaxWidth: 26,
+            data: chen_list.map((s) => Number(s.chen_views) || 0),
+            itemStyle: { borderRadius: [4, 4, 0, 0] },
+            label: { show: true, position: 'top', color: '#17b9d0', fontSize: 11 },
+          },
+          {
+            name: '收藏量', type: 'bar', barMaxWidth: 26,
+            data: chen_list.map((s) => Number(s.chen_favorites) || 0),
+            itemStyle: { borderRadius: [4, 4, 0, 0] },
+            label: { show: true, position: 'top', color: '#f5a623', fontSize: 11 },
+          },
+        ],
+      }, true);
+      console.log('仪表盘图表数据', chen_list);
+    }
+
     async function chen_loadStats() {
       const res = await chen_fetch('/api/admin/stats');
-      if (res.code !== 0) return;
+      if (res.code !== 0) { chen_toast(res.msg); return; }
       const d = res.data;
       document.getElementById('chen_admin_info').textContent = `欢迎，${(chen_admin.get() || {}).chen_real_name || '管理员'}`;
       document.getElementById('chen_stat_user').textContent = d.chen_user_count;
@@ -509,6 +622,7 @@
       document.getElementById('chen_toplist').innerHTML = (d.chen_top_species || []).map((s, i) => `
         <li><a href="detail.html?id=${s.chen_id}" title="查看 ${s.chen_name}"><span class="rank">${i+1}</span><span class="name">${s.chen_name}</span><span class="views">👁 ${s.chen_views} · ❤ ${s.chen_favorites}</span></a></li>
       `).join('');
+      chen_renderChart(d.chen_top_species || []);
     }
 
     async function chen_loadSpecies() {
